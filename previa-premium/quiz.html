@@ -2,16 +2,23 @@
 <title>Test Zenivita — Tu punto de partida</title><style>
 :root{--verde:#10291d;--crema:#f7f1e5;--salvia:#a8c3a0;--dorado:#c98a3d}
 *{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,Arial,sans-serif;background:var(--verde);color:#fff;min-height:100vh}
-.wrap{max-width:720px;margin:auto;padding:36px 22px}.logo{font-size:26px;font-weight:900}.logo span{color:var(--salvia)}
-.barra{height:8px;background:#ffffff2a;border-radius:99px;margin:26px 0}.barra i{display:block;height:100%;background:var(--dorado);border-radius:99px;transition:.3s}
+.wrap{max-width:720px;margin:auto;padding:36px 22px 60px}.logo{font-size:26px;font-weight:900}.logo span{color:var(--salvia)}
+.barra{height:8px;background:#ffffff2a;border-radius:99px;margin:26px 0 10px}.barra i{display:block;height:100%;background:var(--dorado);border-radius:99px;transition:.3s}
+.meta{display:flex;justify-content:space-between;color:#b9c4b4;font-size:14px;margin-bottom:22px}
 h1{font-size:clamp(32px,6vw,48px);line-height:1.05;letter-spacing:-.02em;margin-bottom:14px}em{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--salvia)}
 p{color:#e8e2d4;line-height:1.55;font-size:18px}.op{display:block;width:100%;text-align:left;background:#ffffff12;border:1px solid #ffffff38;color:#fff;
 padding:20px;border-radius:18px;font-size:18px;font-weight:700;margin-top:12px;cursor:pointer}.op:hover{background:#ffffff24}
+.volver{background:none;border:0;color:var(--salvia);font:inherit;font-weight:800;cursor:pointer;margin-top:20px;padding:8px 0}
 .cta{display:inline-block;background:var(--dorado);color:#fff;text-decoration:none;font-weight:900;padding:18px 28px;border-radius:16px;margin-top:24px;font-size:18px}
 img{width:100%;height:300px;object-fit:cover;border-radius:24px;margin:20px 0}.nota{font-size:13px;color:#b9c4b4;margin-top:22px;line-height:1.5}
+.caja{background:#ffffff10;border:1px solid #ffffff30;border-radius:20px;padding:22px;margin-top:18px}.caja h3{font-size:21px;margin-bottom:10px}
+.caja ul{line-height:1.85;padding-left:20px;color:#e8e2d4;font-size:17px}.check{list-style:none;padding:0}.check li:before{content:"☐ ";color:var(--dorado);font-weight:900}
+.selos{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.selo{border:1px solid #ffffff44;border-radius:12px;padding:9px 12px;font-size:14px}
 </style></head><body><div class="wrap"><div class="logo">zeni<span>vita</span></div>
-<div class="barra"><i id="prog" style="width:16%"></i></div><div id="app"></div>
-<p class="nota">Test educativo de hábitos. No es diagnóstico médico. PRÉVIA — respuestas no se guardan todavía.</p></div>
+<div class="barra"><i id="prog" style="width:16%"></i></div>
+<div class="meta"><span id="paso">Pregunta 1 de 5</span><span id="pct">17%</span></div>
+<div id="app"></div>
+<p class="nota">Test educativo de hábitos. No es diagnóstico médico. PRÉVIA V2 — respuestas no se guardan todavía; en producción se liga Brevo + pixel.</p></div>
 <script>
 const Q=[
 {q:"¿Qué te pesa más hoy?",o:[["La hinchazón y la digestión lenta","intestino"],["Dormir mal y despertar cansada","sueno"],["La energía por el piso todo el día","energia"],["El ánimo y los antojos del ciclo","ciclo"]]},
@@ -19,14 +26,36 @@ const Q=[
 {q:"¿Cuánto tiempo real tienes al día?",o:[["10 minutos, si es simple","intestino"],["15 minutos en la noche","sueno"],["Puedo caminar 20 minutos","energia"],["Varía mucho según la semana","ciclo"]]},
 {q:"¿Qué ya intentaste?",o:[["Dietas que no pude sostener","intestino"],["Tés y remedios para dormir","sueno"],["Café para aguantar el día","energia"],["De todo, sin orden","ciclo"]]},
 {q:"¿Qué quieres sentir primero?",o:[["Ligereza después de comer","intestino"],["Despertar descansada","sueno"],["Energía estable","energia"],["Equilibrio en mi ciclo","ciclo"]]}];
-const R={intestino:{t:"Tu ruta: <em>Intestino Ligero</em>",d:"10 días en 3 fases, menús simples y lista de mercado. Empiezas hoy, sin dietas extremas.",p:"US$ 9 · pago único · garantía 7 días",img:"assets/whatsapp-cozinha.jpg"},
-sueno:{t:"Tu ruta: <em>Sueño Reparador</em>",d:"7 noches guiadas, rutina paso a paso para que la noche vuelva a reparar.",p:"US$ 9 · pago único · garantía 7 días",img:"assets/celular-cama-cafe.jpg"},
-energia:{t:"Tu ruta: <em>Ritual y Movimiento</em>",d:"Movimiento suave en casa y rituales de energía que caben en tu día real.",p:"Desde US$ 9 · garantía 7 días",img:"assets/amanhecer-caminhada.jpg"},
-ciclo:{t:"Tu ruta: <em>Equilibrio del Ciclo</em>",d:"Hábitos organizados por fase, sin pelear con tu cuerpo cada semana.",p:"Desde US$ 9 · garantía 7 días",img:"assets/alongamento-casa.jpg"}};
-let i=0,score={};
-function render(){const a=document.getElementById('app');document.getElementById('prog').style.width=((i+1)/(Q.length+1)*100)+'%';
-if(i<Q.length){a.innerHTML=`<h1>${Q[i].q}</h1>`+Q[i].o.map(o=>`<button class="op" onclick="ans('${o[1]}')">${o[0]}</button>`).join('')}
-else{const k=Object.entries(score).sort((x,y)=>y[1]-x[1])[0][0],r=R[k];
-a.innerHTML=`<h1>${r.t}</h1><img src="${r.img}"><p>${r.d}</p><p style="margin-top:12px"><b>${r.p}</b></p><a class="cta" href="oferta.html">Ver mi ruta →</a>`}}
-function ans(k){score[k]=(score[k]||0)+1;i++;render()}render();
+const R={intestino:{t:"Tu ruta: <em>Intestino Ligero</em>",d:"10 días en 3 fases, menús simples y lista de mercado. Empiezas hoy, sin dietas extremas.",p:"US$ 9 · pago único · garantía 7 días",img:"assets/whatsapp-cozinha.jpg",
+porque:"Tus respuestas apuntan a la digestión como punto de partida: es la señal que más se repite en tu día.",
+h24:["Agua al despertar, antes del café","Desayuno guiado de la fase 1","Caminata de 10 min después de comer","Cena ligera y checklist de noche"]},
+sueno:{t:"Tu ruta: <em>Sueño Reparador</em>",d:"7 noches guiadas, rutina paso a paso para que la noche vuelva a reparar.",p:"US$ 9 · pago único · garantía 7 días",img:"assets/celular-cama-cafe.jpg",
+porque:"Tus respuestas apuntan a la noche: sin sueño que repare, todo lo demás cuesta el doble.",
+h24:["Pantallas fuera 30 min antes de dormir","Infusión y luz baja a las 21:30","Misma hora para acostarte y despertar","Checklist de mañana en 2 min"]},
+energia:{t:"Tu ruta: <em>Ritual y Movimiento</em>",d:"Movimiento suave en casa y rituales de energía que caben en tu día real.",p:"Desde US$ 9 · garantía 7 días",img:"assets/amanhecer-caminhada.jpg",
+porque:"Tus respuestas apuntan a la energía: primero ritmo y movimiento suave, después el resto.",
+h24:["Luz natural y agua al despertar","Movimiento suave de 10 min en casa","Caminata corta después de comer","Cierre de noche sin pantallas"]},
+ciclo:{t:"Tu ruta: <em>Equilibrio del Ciclo</em>",d:"Hábitos organizados por fase, sin pelear con tu cuerpo cada semana.",p:"Desde US$ 9 · garantía 7 días",img:"assets/alongamento-casa.jpg",
+porque:"Tus respuestas varían con el mes: tu ruta se organiza por fase, no contra tu cuerpo.",
+h24:["Identifica en qué fase estás hoy","Menú y movimiento de tu fase","Ritual de noche de 10 min","Anota ánimo y energía en 1 línea"]}};
+let i=0,ans=[];
+function render(){const a=document.getElementById('app');
+const pct=Math.round((i+1)/(Q.length+1)*100);
+document.getElementById('prog').style.width=pct+'%';document.getElementById('pct').textContent=pct+'%';
+document.getElementById('paso').textContent=i<Q.length?`Pregunta ${i+1} de ${Q.length}`:'Tu resultado';
+if(i<Q.length){a.innerHTML=`<h1>${Q[i].q}</h1>`+Q[i].o.map(o=>`<button class="op" onclick="pick('${o[1]}')">${o[0]}</button>`).join('')
++(i>0?`<button class="volver" onclick="back()">← Volver</button>`:'')}
+else{const score={};ans.forEach(k=>score[k]=(score[k]||0)+1);
+const k=Object.entries(score).sort((x,y)=>y[1]-x[1])[0][0],r=R[k];
+a.innerHTML=`<h1>${r.t}</h1><img src="${r.img}"><p>${r.d}</p>
+<div class="caja"><h3>Por qué esta ruta para ti</h3><p>${r.porque}</p></div>
+<div class="caja"><h3>Tus primeras 24 horas</h3><ul class="check">${r.h24.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<p style="margin-top:18px"><b>${r.p}</b></p>
+<div class="selos"><span class="selo">✓ Acceso inmediato</span><span class="selo">✓ Acompañamiento por correo</span><span class="selo">✓ Garantía 7 días</span></div>
+<a class="cta" href="oferta.html">Ver mi ruta →</a>
+<br><button class="volver" onclick="reset()">↺ Repetir el test</button>`}}
+function pick(k){ans[i]=k;i++;render()}
+function back(){i--;render()}
+function reset(){i=0;ans=[];render()}
+render();
 </script></body></html>
