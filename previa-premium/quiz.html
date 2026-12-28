@@ -1,0 +1,32 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test Zenivita — Tu punto de partida</title><style>
+:root{--verde:#10291d;--crema:#f7f1e5;--salvia:#a8c3a0;--dorado:#c98a3d}
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,Arial,sans-serif;background:var(--verde);color:#fff;min-height:100vh}
+.wrap{max-width:720px;margin:auto;padding:36px 22px}.logo{font-size:26px;font-weight:900}.logo span{color:var(--salvia)}
+.barra{height:8px;background:#ffffff2a;border-radius:99px;margin:26px 0}.barra i{display:block;height:100%;background:var(--dorado);border-radius:99px;transition:.3s}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;letter-spacing:-.02em;margin-bottom:14px}em{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--salvia)}
+p{color:#e8e2d4;line-height:1.55;font-size:18px}.op{display:block;width:100%;text-align:left;background:#ffffff12;border:1px solid #ffffff38;color:#fff;
+padding:20px;border-radius:18px;font-size:18px;font-weight:700;margin-top:12px;cursor:pointer}.op:hover{background:#ffffff24}
+.cta{display:inline-block;background:var(--dorado);color:#fff;text-decoration:none;font-weight:900;padding:18px 28px;border-radius:16px;margin-top:24px;font-size:18px}
+img{width:100%;height:300px;object-fit:cover;border-radius:24px;margin:20px 0}.nota{font-size:13px;color:#b9c4b4;margin-top:22px;line-height:1.5}
+</style></head><body><div class="wrap"><div class="logo">zeni<span>vita</span></div>
+<div class="barra"><i id="prog" style="width:16%"></i></div><div id="app"></div>
+<p class="nota">Test educativo de hábitos. No es diagnóstico médico. PRÉVIA — respuestas no se guardan todavía.</p></div>
+<script>
+const Q=[
+{q:"¿Qué te pesa más hoy?",o:[["La hinchazón y la digestión lenta","intestino"],["Dormir mal y despertar cansada","sueno"],["La energía por el piso todo el día","energia"],["El ánimo y los antojos del ciclo","ciclo"]]},
+{q:"¿Cómo amanece tu abdomen?",o:[["Hinchado casi siempre","intestino"],["Normal, el problema es la noche","sueno"],["Pesado y sin energía","energia"],["Depende de la fase del mes","ciclo"]]},
+{q:"¿Cuánto tiempo real tienes al día?",o:[["10 minutos, si es simple","intestino"],["15 minutos en la noche","sueno"],["Puedo caminar 20 minutos","energia"],["Varía mucho según la semana","ciclo"]]},
+{q:"¿Qué ya intentaste?",o:[["Dietas que no pude sostener","intestino"],["Tés y remedios para dormir","sueno"],["Café para aguantar el día","energia"],["De todo, sin orden","ciclo"]]},
+{q:"¿Qué quieres sentir primero?",o:[["Ligereza después de comer","intestino"],["Despertar descansada","sueno"],["Energía estable","energia"],["Equilibrio en mi ciclo","ciclo"]]}];
+const R={intestino:{t:"Tu ruta: <em>Intestino Ligero</em>",d:"10 días en 3 fases, menús simples y lista de mercado. Empiezas hoy, sin dietas extremas.",p:"US$ 9 · pago único · garantía 7 días",img:"assets/whatsapp-cozinha.jpg"},
+sueno:{t:"Tu ruta: <em>Sueño Reparador</em>",d:"7 noches guiadas, rutina paso a paso para que la noche vuelva a reparar.",p:"US$ 9 · pago único · garantía 7 días",img:"assets/celular-cama-cafe.jpg"},
+energia:{t:"Tu ruta: <em>Ritual y Movimiento</em>",d:"Movimiento suave en casa y rituales de energía que caben en tu día real.",p:"Desde US$ 9 · garantía 7 días",img:"assets/amanhecer-caminhada.jpg"},
+ciclo:{t:"Tu ruta: <em>Equilibrio del Ciclo</em>",d:"Hábitos organizados por fase, sin pelear con tu cuerpo cada semana.",p:"Desde US$ 9 · garantía 7 días",img:"assets/alongamento-casa.jpg"}};
+let i=0,score={};
+function render(){const a=document.getElementById('app');document.getElementById('prog').style.width=((i+1)/(Q.length+1)*100)+'%';
+if(i<Q.length){a.innerHTML=`<h1>${Q[i].q}</h1>`+Q[i].o.map(o=>`<button class="op" onclick="ans('${o[1]}')">${o[0]}</button>`).join('')}
+else{const k=Object.entries(score).sort((x,y)=>y[1]-x[1])[0][0],r=R[k];
+a.innerHTML=`<h1>${r.t}</h1><img src="${r.img}"><p>${r.d}</p><p style="margin-top:12px"><b>${r.p}</b></p><a class="cta" href="oferta.html">Ver mi ruta →</a>`}}
+function ans(k){score[k]=(score[k]||0)+1;i++;render()}render();
+</script></body></html>
