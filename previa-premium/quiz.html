@@ -13,12 +13,14 @@ padding:20px;border-radius:18px;font-size:18px;font-weight:700;margin-top:12px;c
 img{width:100%;height:300px;object-fit:cover;border-radius:24px;margin:20px 0}.nota{font-size:13px;color:#b9c4b4;margin-top:22px;line-height:1.5}
 .caja{background:#ffffff10;border:1px solid #ffffff30;border-radius:20px;padding:22px;margin-top:18px}.caja h3{font-size:21px;margin-bottom:10px}
 .caja ul{line-height:1.85;padding-left:20px;color:#e8e2d4;font-size:17px}.check{list-style:none;padding:0}.check li:before{content:"☐ ";color:var(--dorado);font-weight:900}
+.mapa{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pilarq{background:#ffffff10;border:1px solid #ffffff2a;border-radius:14px;padding:13px}.pilarq b{display:block;margin-bottom:7px}.pilarq .track{height:8px;background:#ffffff26;border-radius:99px}.pilarq .fill{height:100%;background:var(--salvia);border-radius:99px}.pilarq.pri{border-color:var(--dorado)}.pilarq.pri .fill{background:var(--dorado)}.pilarq small{color:#b9c4b4}
+.dia1 label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;line-height:1.45;color:#e8e2d4;font-size:17px;cursor:pointer}.dia1 input{width:21px;height:21px;accent-color:var(--dorado);flex:0 0 21px;margin-top:2px}
 .selos{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.selo{border:1px solid #ffffff44;border-radius:12px;padding:9px 12px;font-size:14px}
 </style></head><body><div class="wrap"><div class="logo">zeni<span>vita</span></div>
 <div class="barra"><i id="prog" style="width:16%"></i></div>
 <div class="meta"><span id="paso">Pregunta 1 de 5</span><span id="pct">17%</span></div>
 <div id="app"></div>
-<p class="nota">Test educativo de hábitos. No es diagnóstico médico. PRÉVIA V2 — respuestas no se guardan todavía; en producción se liga Brevo + pixel.</p></div>
+<p class="nota">Test educativo de hábitos. No es diagnóstico médico. PRÉVIA V3 — respuestas no se guardan todavía; en producción se liga Brevo + pixel.</p></div>
 <script>
 const Q=[
 {q:"¿Qué te pesa más hoy?",o:[["La hinchazón y la digestión lenta","intestino"],["Dormir mal y despertar cansada","sueno"],["La energía por el piso todo el día","energia"],["El ánimo y los antojos del ciclo","ciclo"]]},
@@ -28,16 +30,16 @@ const Q=[
 {q:"¿Qué quieres sentir primero?",o:[["Ligereza después de comer","intestino"],["Despertar descansada","sueno"],["Energía estable","energia"],["Equilibrio en mi ciclo","ciclo"]]}];
 const R={intestino:{t:"Tu ruta: <em>Intestino Ligero</em>",d:"10 días en 3 fases, menús simples y lista de mercado. Empiezas hoy, sin dietas extremas.",p:"US$ 9 · pago único · garantía 7 días",img:"assets/whatsapp-cozinha.jpg",
 porque:"Tus respuestas apuntan a la digestión como punto de partida: es la señal que más se repite en tu día.",
-h24:["Agua al despertar, antes del café","Desayuno guiado de la fase 1","Caminata de 10 min después de comer","Cena ligera y checklist de noche"]},
+pilares:[["Comida real",3],["Agua",3],["Ritmo diario",2],["Movimiento suave",2]],h24:["Agua al despertar, antes del café","Desayuno guiado de la fase 1","Caminata de 10 min después de comer","Cena ligera y checklist de noche"]},
 sueno:{t:"Tu ruta: <em>Sueño Reparador</em>",d:"7 noches guiadas, rutina paso a paso para que la noche vuelva a reparar.",p:"US$ 9 · pago único · garantía 7 días",img:"assets/celular-cama-cafe.jpg",
 porque:"Tus respuestas apuntan a la noche: sin sueño que repare, todo lo demás cuesta el doble.",
-h24:["Pantallas fuera 30 min antes de dormir","Infusión y luz baja a las 21:30","Misma hora para acostarte y despertar","Checklist de mañana en 2 min"]},
+pilares:[["Descanso",3],["Calma",3],["Ritmo diario",2],["Sol y aire",2]],h24:["Pantallas fuera 30 min antes de dormir","Infusión y luz baja a las 21:30","Misma hora para acostarte y despertar","Checklist de mañana en 2 min"]},
 energia:{t:"Tu ruta: <em>Ritual y Movimiento</em>",d:"Movimiento suave en casa y rituales de energía que caben en tu día real.",p:"Desde US$ 9 · garantía 7 días",img:"assets/amanhecer-caminhada.jpg",
 porque:"Tus respuestas apuntan a la energía: primero ritmo y movimiento suave, después el resto.",
-h24:["Luz natural y agua al despertar","Movimiento suave de 10 min en casa","Caminata corta después de comer","Cierre de noche sin pantallas"]},
+pilares:[["Sol y aire",3],["Movimiento suave",3],["Agua",2],["Descanso",2]],h24:["Luz natural y agua al despertar","Movimiento suave de 10 min en casa","Caminata corta después de comer","Cierre de noche sin pantallas"]},
 ciclo:{t:"Tu ruta: <em>Equilibrio del Ciclo</em>",d:"Hábitos organizados por fase, sin pelear con tu cuerpo cada semana.",p:"Desde US$ 9 · garantía 7 días",img:"assets/alongamento-casa.jpg",
 porque:"Tus respuestas varían con el mes: tu ruta se organiza por fase, no contra tu cuerpo.",
-h24:["Identifica en qué fase estás hoy","Menú y movimiento de tu fase","Ritual de noche de 10 min","Anota ánimo y energía en 1 línea"]}};
+pilares:[["Ritmo diario",3],["Calma",3],["Comida real",2],["Descanso",2]],h24:["Identifica en qué fase estás hoy","Menú y movimiento de tu fase","Ritual de noche de 10 min","Anota ánimo y energía en 1 línea"]}};
 let i=0,ans=[];
 function render(){const a=document.getElementById('app');
 const pct=Math.round((i+1)/(Q.length+1)*100);
@@ -49,7 +51,8 @@ else{const score={};ans.forEach(k=>score[k]=(score[k]||0)+1);
 const k=Object.entries(score).sort((x,y)=>y[1]-x[1])[0][0],r=R[k];
 a.innerHTML=`<h1>${r.t}</h1><img src="${r.img}"><p>${r.d}</p>
 <div class="caja"><h3>Por qué esta ruta para ti</h3><p>${r.porque}</p></div>
-<div class="caja"><h3>Tus primeras 24 horas</h3><ul class="check">${r.h24.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+<div class="caja"><h3>Tu mapa de pilares Zenivita</h3><p>Empiezas por estos dos. Los demás entran después, uno por vez.</p><div class="mapa">${r.pilares.map((x,idx)=>`<div class="pilarq ${idx<2?'pri':''}"><b>${idx<2?'★ ':''}${x[0]}</b><div class="track"><div class="fill" style="width:${x[1]/3*100}%"></div></div><small>${idx<2?'Prioridad de tu ruta':'Base de apoyo'}</small></div>`).join('')}</div></div>
+<div class="caja dia1"><h3>🎁 Día 1 gratis · tus primeras 24 horas</h3><p>Marca cada paso al hacerlo. Esto es una muestra del formato diario de tu ruta.</p>${r.h24.map(x=>`<label><input type="checkbox"> <span>${x}</span></label>`).join('')}<p class="nota">Checklist educativo de hábitos. No sustituye consejo médico.</p></div>
 <p style="margin-top:18px"><b>${r.p}</b></p>
 <div class="selos"><span class="selo">✓ Acceso inmediato</span><span class="selo">✓ Acompañamiento por correo</span><span class="selo">✓ Garantía 7 días</span></div>
 <a class="cta" href="oferta.html">Ver mi ruta →</a>
