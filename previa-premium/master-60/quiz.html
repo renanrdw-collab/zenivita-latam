@@ -1,98 +1,79 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Test Zenivita Master 60+ — Tu ruta en 2 minutos</title><link rel="stylesheet" href="style.css"></head><body>
-<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="index.html"><span class="brand-mark">Z</span><span><b>Zenivita</b><span>Master 60+</span></span></a><a class="btn small secondary" href="index.html">← Volver</a></div></header>
-<main><section><div class="wrap quiz-shell">
-<div id="quizBox">
-<div class="eyebrow">Test gratis · 6 preguntas · Letra grande</div>
-<h1 style="font-size:clamp(38px,5vw,58px)" id="qTitle"></h1>
-<p class="lead" id="qSub"></p>
-<p><b id="qCount"></b></p><div class="progress"><i id="qBar"></i></div>
-<div class="options" id="qOptions"></div>
-<p style="margin-top:24px"><button class="btn secondary" id="backBtn">← Volver a la pregunta anterior</button></p>
-<p class="muted">Sin diagnóstico y sin pedirte datos médicos. Solo ordenamos tu punto de partida.</p>
-</div>
-
-<div id="resultBox" style="display:none">
-<div class="eyebrow">Tu mapa está listo 🌿</div>
-<h1 style="font-size:clamp(40px,5vw,62px)" id="rTitle"></h1>
-<p class="lead" id="rText"></p>
-<div class="signal-result" style="margin:28px 0"><img id="rImg" src="assets/cocina-60.jpg" alt="Tu ruta recomendada"><div>
-<span class="tag">Tus 2 pilares para empezar</span><h3 id="rPillars"></h3>
-<p id="rWhy"></p>
-<div class="bar" style="margin:12px 0"><i id="rBar1" style="width:78%"></i></div>
-<p class="muted" id="rBase"></p>
-</div></div>
-
-<div class="grid2">
-<article class="card"><h3>🎁 Tu Día 1 gratis</h3><p>Así empieza tu ruta mañana. Toca cada paso para probarlo:</p>
-<button class="check-task" onclick="this.classList.toggle('done');this.querySelector('i').textContent=this.classList.contains('done')?'✓':'1'"><i>1</i> Al despertar: 1 vaso de agua + luz del sol</button>
-<button class="check-task" onclick="this.classList.toggle('done');this.querySelector('i').textContent=this.classList.contains('done')?'✓':'2'"><i>2</i> Audio de Sofía: tu plan en 2 minutos</button>
-<button class="check-task" onclick="this.classList.toggle('done');this.querySelector('i').textContent=this.classList.contains('done')?'✓':'3'"><i>3</i> 12 min suaves con silla (o Plan B de 5)</button>
-<button class="check-task" onclick="this.classList.toggle('done');this.querySelector('i').textContent=this.classList.contains('done')?'✓':'4'"><i>4</i> Cena real y ritual de noche</button></article>
-
-<article class="card"><div style="display:flex;gap:16px;align-items:center"><img src="assets/sofia-especialista.jpg" alt="Sofía" style="width:92px;height:92px;object-fit:cover;border-radius:50%"><div><h3 style="margin:0">Sofía te acompaña</h3><p class="muted">Especialista Zenivita</p></div></div>
-<p style="margin-top:16px">“Ya tienes dirección. Ahora solo falta tu espacio: ahí te muestro cada día, te escucho en el check-in y ajustamos sin culpa.”</p>
-<ul class="list"><li>Ruta de 21 días · US$ 14,90 único</li><li>Letra grande + audio diario</li><li>Garantía de 7 días</li></ul>
-<a class="btn" href="oferta.html">Ver mi ruta completa →</a>
-<p style="margin-top:14px"><a href="area-cliente.html">O mira primero tu espacio por dentro</a></p></article>
-</div>
-<p style="margin-top:26px"><button class="btn secondary" onclick="location.reload()">↺ Repetir el test</button></p>
-</div>
-</div></section></main>
-<footer><div class="wrap"><p>Contenido educativo y de bienestar. No sustituye orientación médica. Prévia 28/12/2026 — nada publicado.</p></div></footer>
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Test Zenivita — Tu ruta personal</title><style>
+:root{--verde:#0d2b1f;--verde2:#174532;--menta:#bfe3c8;--salvia:#8fb996;--crema:#f7f3ea;--arena:#e9dfcd;--dorado:#c98a3d;--tinta:#15231b;--gris:#5b6a60}
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,-apple-system,Arial,sans-serif;background:var(--crema);color:var(--tinta)}
+h1,h2,h3{letter-spacing:-.035em;line-height:.96}em{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--dorado)}
+.wrap{max-width:1180px;margin:auto;padding:0 22px}.top{position:sticky;top:0;z-index:20;background:#0d2b1fee;backdrop-filter:blur(14px);color:#fff}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:15px;padding-bottom:15px;gap:16px}
+.logo{font-size:30px;font-weight:950}.logo span{color:var(--menta)}.nav{display:flex;gap:10px;align-items:center;font-size:14px}
+.nav a{color:#fff;text-decoration:none;opacity:.9}.nav .btn{opacity:1;background:#fff;color:var(--verde);padding:11px 16px;border-radius:99px;font-weight:900}
+.kicker{text-transform:uppercase;letter-spacing:.19em;font-size:12px;font-weight:900;color:var(--dorado)}
+.cta{display:inline-block;background:var(--dorado);color:#fff;text-decoration:none;font-weight:950;padding:18px 28px;border-radius:18px;font-size:18px;box-shadow:0 16px 35px #c98a3d44}
+.cta.dark{background:var(--verde)}section{padding:76px 0}h2{font-size:clamp(38px,5.4vw,64px);margin:14px 0 16px}.lead{font-size:20px;line-height:1.55;color:#435047;max-width:760px}
+.hero{background:radial-gradient(900px 500px at 85% 0%,#2a6a4a,transparent),var(--verde);color:#fff;padding:58px 0 72px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
+h1{font-size:clamp(48px,7vw,86px);margin:16px 0}.sub{font-size:21px;line-height:1.55;color:#e9e4d6;max-width:600px}
+.selos{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.selo{border:1px solid #ffffff44;border-radius:99px;padding:9px 13px;font-size:14px;background:#ffffff10}
+.herofig{position:relative}.herofig>img{width:100%;height:620px;object-fit:cover;border-radius:34px;display:block;box-shadow:0 30px 70px #0008}
+.phone{position:absolute;right:-8px;bottom:-24px;width:270px;background:#101613;border-radius:38px;padding:12px;box-shadow:0 28px 60px #0009;transform:rotate(2deg)}
+.screen{background:#f8f5ee;border-radius:30px;padding:20px;min-height:430px;color:var(--tinta)}
+.screen .hola{font-size:13px;color:var(--gris);font-weight:800;text-transform:uppercase;letter-spacing:.12em}
+.screen h3{font-size:29px;margin:8px 0}.ring{width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--salvia) 0 68%,#e5ddcc 68%);display:grid;place-items:center;margin:18px auto}
+.ring i{width:86px;height:86px;background:#fff;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:950;font-size:24px}
+.task{background:#fff;border-radius:16px;padding:13px 15px;margin-top:10px;display:flex;justify-content:space-between;gap:10px;font-weight:750;box-shadow:0 8px 22px #0d2b1f12}
+.task span{color:var(--salvia)} .mini{font-size:13px;color:var(--gris);line-height:1.45}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.card{background:#fff;border-radius:26px;padding:26px;box-shadow:0 14px 38px #0d2b1f14}.card img{width:100%;height:190px;object-fit:cover;border-radius:18px;margin-bottom:18px}
+.card h3{font-size:24px;margin-bottom:9px}.card p{line-height:1.55;color:var(--gris)}.num{font-size:52px;font-weight:950;color:var(--salvia);line-height:1}
+.darksec{background:var(--verde);color:#fff}.darksec .lead{color:#e9e4d6}.glass{background:#ffffff12;border:1px solid #ffffff2c;border-radius:26px;padding:26px;backdrop-filter:blur(10px)}
+.glass p{color:#e9e4d6;line-height:1.55;margin-top:9px}.glass h3{font-size:25px}
+.dashboard{background:#fff;border-radius:34px;box-shadow:0 28px 70px #0d2b1f22;overflow:hidden;margin-top:38px;display:grid;grid-template-columns:250px 1fr}
+.side{background:var(--verde);color:#fff;padding:30px}.side .logo{font-size:26px}.side nav{display:grid;gap:12px;margin-top:34px}.side a{color:#e9e4d6;text-decoration:none;padding:13px 15px;border-radius:14px}.side a.on{background:#ffffff1c;color:#fff;font-weight:900}
+.main{padding:34px}.mainhead{display:flex;justify-content:space-between;gap:20px;align-items:center}.avatar{width:58px;height:58px;border-radius:50%;object-fit:cover}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}.stat{background:var(--crema);border-radius:20px;padding:20px}.stat b{font-size:34px;display:block}.stat span{color:var(--gris);font-size:14px}
+.bar{height:10px;background:#e7dfcf;border-radius:99px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--salvia),var(--dorado));border-radius:99px}
+.pilares{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}.pilar{background:#fff;border-radius:22px;padding:24px;box-shadow:0 12px 32px #0d2b1f12;border-top:7px solid var(--salvia)}
+.pilar .ico{font-size:34px}.pilar h3{font-size:21px;margin:10px 0 7px}.pilar p{color:var(--gris);line-height:1.5}.pilar small{display:block;margin-top:11px;color:var(--dorado);font-weight:900}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}.split img.big{width:100%;height:560px;object-fit:cover;border-radius:32px}
+.chat{background:#fff;border-radius:28px;padding:26px;box-shadow:0 20px 50px #0d2b1f18}.msg{max-width:86%;padding:16px 18px;border-radius:20px;line-height:1.5;margin-top:14px}.msg.sofia{background:#eef5ee;border-bottom-left-radius:6px}.msg.ella{background:var(--verde);color:#fff;margin-left:auto;border-bottom-right-radius:6px}
+.precio{font-size:72px;font-weight:950;letter-spacing:-.04em}.precio small{font-size:18px;color:var(--gris);letter-spacing:0}
+ul{line-height:1.95;font-size:18px;padding-left:22px;margin:18px 0}.faq details{background:#fff;border-radius:18px;padding:21px;margin-top:12px;font-size:17px}.faq summary{font-weight:900;cursor:pointer}.faq p{margin-top:10px;line-height:1.55;color:var(--gris)}
+footer{background:var(--verde);color:#d9d2c2;padding:44px 0;line-height:1.65;font-size:14px}.nota{font-size:14px;color:#68736a;line-height:1.55;margin-top:16px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0}.tab{border:0;background:#fff;padding:14px 20px;border-radius:99px;font-weight:900;cursor:pointer;font:inherit}.tab.on{background:var(--verde);color:#fff}
+.check{list-style:none;line-height:2.05;font-size:18px}.check li:before{content:"✓ ";color:var(--salvia);font-weight:950}
+.quizbox{max-width:820px;margin:36px auto;background:#fff;border-radius:32px;padding:38px;box-shadow:0 24px 60px #0d2b1f1c}
+.opt{display:block;width:100%;text-align:left;border:2px solid #e5ddcc;background:#fff;border-radius:18px;padding:19px 21px;margin-top:13px;font:inherit;font-size:18px;font-weight:800;cursor:pointer}.opt:hover{border-color:var(--salvia);background:#f3f8f3}
+.progress{height:12px;background:#e7dfcf;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--salvia),var(--dorado));transition:.3s}
+.sticky{display:none}
+@media(max-width:880px){.hero .wrap,.split{grid-template-columns:1fr}.grid4,.grid3,.pilares,.stats{grid-template-columns:1fr 1fr}.dashboard{grid-template-columns:1fr}.side nav{grid-template-columns:1fr 1fr}.herofig>img{height:480px}.phone{position:relative;right:auto;bottom:auto;margin:-70px auto 0;transform:none}.nav a:not(.btn){display:none}
+.sticky{display:block;position:fixed;left:14px;right:14px;bottom:14px;background:var(--dorado);color:#fff;text-align:center;text-decoration:none;font-weight:950;padding:17px;border-radius:17px;box-shadow:0 16px 40px #0006;z-index:30}body{padding-bottom:84px}}
+@media(max-width:560px){.grid4,.grid3,.pilares,.stats{grid-template-columns:1fr}.main{padding:24px}.quizbox{padding:26px}}
+</style><script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1298126082381332');fbq('track','PageView');</script><noscript><img height='1' width='1' style='display:none' src='https://www.facebook.com/tr?id=1298126082381332&ev=PageView&noscript=1'></noscript></head><body><header class='top'><div class='wrap'><div class='logo'>zeni<span>vita</span></div><nav class='nav'><a href='index.html'>Clínica digital</a><a href='quiz.html'>Test</a><a href='oferta.html'>Tu ruta</a><a class='btn' href='area-cliente.html'>Mi espacio →</a></nav></div></header>
+<section><div class='wrap'><div style='text-align:center'><div class='kicker'>Test Zenivita · 2 minutos</div><h2>Armemos <em>tu espacio</em></h2><p class='lead' style='margin:auto'>Responde como es tu día real. Al final ves tu ruta, tus pilares y cómo se vería tu área privada.</p></div>
+<div class='quizbox'><div class='progress'><i id='bar' style='width:8%'></i></div><p class='mini' id='count' style='margin-top:14px'>Pregunta 1 de 6</p><h3 id='q' style='font-size:34px;margin:16px 0'></h3><div id='opts'></div><div id='result' style='display:none'></div></div>
+<p class='nota' style='text-align:center'>Educación en hábitos. El resultado no es diagnóstico médico.</p></div></section><footer><div class='wrap'><b>zenivita · Clínica digital de bienestar femenino natural</b><br>Educación en hábitos, rituales y acompañamiento. No sustituye diagnóstico, tratamiento ni medicación. Ante síntomas persistentes, consulta a un profesional de salud.<br>Zenivita — Clínica digital de bienestar femenino natural · Educación en hábitos, no atención médica.</div></footer>
 <script>
-const qs=[
-{t:'¿Qué te pesa más hoy?',s:'Elige una. La clínica empieza por ahí.',o:[
-['La balanza no se mueve','Como poco y me siento hinchada','balanza'],
-['Rodillas y escaleras','Me cuesta levantarme de la silla','rodillas'],
-['Miedo a caerme','Camino agarrándome de todo','equilibrio'],
-['Cansancio y mal sueño','Despierto sin energía','balanza']]},
-{t:'¿Cómo está tu movimiento?',s:'Sin juzgar. Esto define tu nivel inicial.',o:[
-['Casi no me muevo','La mayor parte del día sentada','rodillas'],
-['Camino un poco','Vueltas cortas, con pausas','equilibrio'],
-['Me muevo en casa','Mercado, cocina, nietos','balanza'],
-['Ya hago ejercicio','Quiero dirección y constancia','balanza']]},
-{t:'¿Qué prefieres para empezar?',s:'Todo tiene versión sentada.',o:[
-['Sentada, con silla','Segura y a mi ritmo','rodillas'],
-['De pie, con apoyo','Junto a una pared o mueble','equilibrio'],
-['Caminando','Al aire libre si se puede','equilibrio'],
-['Mezcla suave','Un poco de todo, sin impacto','balanza']]},
-{t:'¿Cómo comes en un día normal?',s:'Esto ordena tu pilar de comida real.',o:[
-['Como poco y desordenado','Salto comidas y pico después','balanza'],
-['Como en casa, parecido siempre','Quiero variedad simple','balanza'],
-['Cocino para la familia','Necesito ideas para todos','balanza'],
-['Como fuera seguido','Necesito opciones prácticas','balanza']]},
-{t:'¿Cuánto tiempo tienes al día?',s:'Tu plan se adapta a tu vida, no al revés.',o:[
-['5 minutos','Empezar muy suave','rodillas'],
-['12 minutos','El ritmo Master ideal','balanza'],
-['20 minutos o más','Quiero avanzar con calma','equilibrio'],
-['Depende del día','Necesito Plan B siempre','equilibrio']]},
-{t:'¿Qué quieres sentir en 21 días?',s:'Tu meta manda. Sin promesas milagrosas.',o:[
-['Más ligera y con dirección','Ordenar comida y rutina','balanza'],
-['Más fuerte para mi vida','Escaleras, mercado, nietos','rodillas'],
-['Más segura al caminar','Salir sin miedo','equilibrio'],
-['Más energía y mejor sueño','Descansar de verdad','balanza']]}];
-const routes={
-balanza:{title:'Tu ruta: La balanza miente · 21 días',img:'assets/cocina-60.jpg',pillars:'Comida real + Agua',text:'Comida real sin dieta imposible, agua con dirección y fuerza suave para cuidar tu músculo. Tu peso es un dato, no tu valor.',why:'Por qué esta ruta para ti: tu señal principal es la balanza y tu rutina. Empezamos ordenando el plato y el día, sin prohibiciones imposibles.',base:'Base de apoyo: Sol y aire + Descanso'},
-rodillas:{title:'Tu ruta: Rodillas con dirección · 21 días',img:'assets/fuerza-60.jpg',pillars:'Movimiento suave + Constancia acompañada',text:'Fuerza con silla en 12 minutos, movilidad y confianza para escaleras, mercado y nietos. Sentada o de pie, tú eliges.',why:'Por qué esta ruta para ti: tu señal principal es la fuerza para tu vida diaria. Empezamos suave, con apoyo y Plan B siempre.',base:'Base de apoyo: Comida real + Calma'},
-equilibrio:{title:'Tu ruta: Equilibrio y confianza · 21 días',img:'assets/caminata-60.jpg',pillars:'Movimiento suave + Ritmo diario',text:'Equilibrio con apoyo, casa segura y caminata progresiva. Volver a salir y moverte sin miedo, paso a paso.',why:'Por qué esta ruta para ti: tu señal principal es la seguridad al moverte. Empezamos junto a una silla o pared, sin apuro.',base:'Base de apoyo: Agua + Descanso'}};
-let i=0,answers=[];
-const $=id=>document.getElementById(id);
-function render(){
- const q=qs[i];$('qTitle').textContent=q.t;$('qSub').textContent=q.s;
- $('qCount').textContent='Pregunta '+(i+1)+' de '+qs.length;
- $('qBar').style.width=((i)/qs.length*100)+'%';
- $('backBtn').style.visibility=i?'visible':'hidden';
- $('qOptions').innerHTML=q.o.map((o,n)=>`<button class="option" data-r="${o[2]}">${o[0]}<span>${o[1]}</span></button>`).join('');
- document.querySelectorAll('.option').forEach(b=>b.onclick=()=>{answers[i]=b.dataset.r;i++;i<qs.length?render():result();window.scrollTo({top:0,behavior:'smooth'});});
-}
-$('backBtn').onclick=()=>{if(i>0){i--;render();}};
-function result(){
- const count={};answers.forEach(a=>count[a]=(count[a]||0)+1);
- const key=Object.keys(count).sort((a,b)=>count[b]-count[a])[0]||'balanza';
- const r=routes[key];
- $('quizBox').style.display='none';$('resultBox').style.display='block';
- $('rTitle').textContent=r.title;$('rText').textContent=r.text;$('rImg').src=r.img;
- $('rPillars').textContent=r.pillars;$('rWhy').textContent=r.why;$('rBase').textContent=r.base;
-}
+const Q=[
+["¿Qué te pesa más hoy?",[["Abdomen hinchado y digestión lenta","intestino"],["Duermo, pero despierto cansada","sueno"],["Energía por el piso desde temprano","energia"],["Ánimo y antojos según el ciclo","ciclo"]]],
+["¿Cómo empieza tu mañana?",[["Café y celular, sin desayuno claro","intestino"],["Me cuesta salir de la cama","sueno"],["Ya despierto sin energía","energia"],["Depende del día del mes","ciclo"]]],
+["¿Tu comida de hoy ya está decidida?",[["No, improviso y me hincho","intestino"],["Ceno tarde y duermo mal","sueno"],["Como cualquier cosa rápido","energia"],["Antojos fuertes en la noche","ciclo"]]],
+["¿Cuánto tiempo real tienes para ti?",[["10 minutos, si es simple","intestino"],["De noche, para bajar el ritmo","sueno"],["Poco, necesito algo en casa","energia"],["Varía según la semana","ciclo"]]],
+["¿Qué ya probaste?",[["Dietas que no sostuve","intestino"],["Tés y pantallas hasta tarde","sueno"],["Gimnasio que abandoné","energia"],["Empezar mil veces cada mes","ciclo"]]],
+["¿Qué quieres sentir primero?",[["Ligereza después de comer","intestino"],["Despertar reparada","sueno"],["Energía estable en el día","energia"],["Equilibrio todo el mes","ciclo"]]]];
+const R={intestino:["Intestino Ligero · 10 días","Comida real + Agua","Menús diarios, lista de mercado y ritual de mañana dentro de tu espacio."],
+sueno:["Sueño Reparador · 7 noches","Descanso + Calma","Ritual de noche paso a paso y check-in de mañana en tu área privada."],
+energia:["Ritual y Movimiento · 10 días","Sol y aire + Movimiento suave","Luz de mañana, caminata guiada y energía ordenada sin gimnasio."],
+ciclo:["Equilibrio del Ciclo · 14 días","Ritmo diario + Calma","Hábitos por fase, sin pelear con tu cuerpo cada semana."]};
+let i=0,score={intestino:0,sueno:0,energia:0,ciclo:0};
+function render(){document.getElementById('bar').style.width=((i+1)/6*100)+'%';document.getElementById('count').textContent='Pregunta '+(i+1)+' de 6';
+document.getElementById('q').textContent=Q[i][0];const o=document.getElementById('opts');o.innerHTML='';
+Q[i][1].forEach(([t,k])=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{score[k]++;i++;i<6?render():done()};o.appendChild(b)})}
+function done(){const k=Object.keys(score).sort((a,b)=>score[b]-score[a])[0],r=R[k];
+document.getElementById('bar').style.width='100%';document.getElementById('count').textContent='Tu mapa está listo';
+document.getElementById('q').style.display='none';document.getElementById('opts').style.display='none';
+const d=document.getElementById('result');d.style.display='block';
+d.innerHTML=`<div class='kicker'>Tu ruta recomendada</div><h3 style='font-size:42px;margin:12px 0'>${r[0]}</h3><p class='lead'>Tus 2 pilares de partida: <b>${r[1]}</b>. ${r[2]}</p>
+<div class='task'>🏠 Tu espacio privado <span>Plan de hoy</span></div><div class='task'>🗓️ Calendario de tu ruta <span>Día 1 listo</span></div><div class='task'>💬 Acompañamiento de Sofía <span>Mensajes</span></div>
+<h3 style='margin:26px 0 10px'>Tu Día 1, gratis</h3><ul class='check'><li>Agua al despertar, antes del café</li><li>10 min de luz o caminata suave</li><li>Menú de mañana decidido hoy</li><li>Check-in de noche en 2 minutos</li></ul>
+<a class='cta' href='oferta.html'>Activar mi espacio por US$ 9 →</a><p class='nota'>Garantía 7 días. Checkout a conferir; ningún pago se hace en esta previa.</p>`}
 render();
-</script></body></html>
+</script><section id='captura' style='background:#0d2b1f;color:#fff;padding:54px 22px'><div style='max-width:860px;margin:auto'><p style='color:#bfe3c8;font-weight:900;letter-spacing:.15em'>RECIBE TU DÍA 1 GRATIS</p><h2 style='font-size:42px;margin:10px 0'>Tu mapa empieza en tu correo</h2><p>Sin spam. Sofía te envía el primer paso y tu ruta recomendada.</p><form action='https://1cd75ab9.sibforms.com/serve/MUIFAHbOPQzEuoGGEz6zUN9fWLL7C-1_sH6cecAbH_FvRhnn79YIuVo-BjSG8-ezU4_tFUJ9O_xclyVKOslCEJjI-PaweO6k_fBdVff-pmy5mGGpn9A8a3SRhM5vebcMmoH255z-mmTkSPkTN7SrG1bzt2g_SyxeE6mBZjlTzwvdheUgDBp30B7KoPUz3EbhqynFPQwybOiBgRoNqA==' method='POST' target='_blank' onsubmit="fbq('track','Lead')" style='display:grid;grid-template-columns:1fr 1.4fr auto;gap:10px;margin-top:22px'><input name='NOMBRE' placeholder='Tu nombre' required style='padding:16px;border-radius:14px;border:0'><input name='EMAIL' type='email' placeholder='Tu correo' required style='padding:16px;border-radius:14px;border:0'><input type='hidden' name='PERFIL' value='clinica-momento-vita'><button style='padding:16px 22px;border:0;border-radius:14px;background:#c98a3d;color:#fff;font-weight:950'>Quiero mi Día 1</button></form></div></section></body></html>
