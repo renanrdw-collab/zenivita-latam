@@ -1,117 +1,98 @@
-<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
-<title>Test gratis — Zenivita Master 60+</title><style>
-:root{--verde:#0d2b1f;--verde2:#174532;--menta:#bfe3c8;--salvia:#7fae8c;--crema:#f8f4ea;--arena:#eadfc9;--dorado:#b97a2e;--tinta:#14231a;--gris:#43544a}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--crema);color:var(--tinta);font-size:21px;line-height:1.6}
-h1,h2,h3{letter-spacing:-.03em;line-height:1.05}em{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--dorado)}
-.wrap{max-width:1160px;margin:auto;padding:0 24px}
-.top{position:sticky;top:0;z-index:20;background:#0d2b1ff2;backdrop-filter:blur(12px);color:#fff}
-.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;gap:16px;flex-wrap:wrap}
-.logo{font-size:32px;font-weight:950}.logo span{color:var(--menta)}.logo small{display:block;font-size:14px;letter-spacing:.22em;color:var(--menta);font-weight:900}
-.nav{display:flex;gap:22px;align-items:center;font-size:19px;flex-wrap:wrap}.nav a{color:#fff;text-decoration:none;font-weight:700}
-.nav .btn{background:#fff;color:var(--verde);padding:14px 24px;border-radius:99px;font-weight:950}
-.kicker{text-transform:uppercase;letter-spacing:.2em;font-size:15px;font-weight:950;color:var(--dorado)}
-.cta{display:inline-block;background:var(--dorado);color:#fff;text-decoration:none;font-weight:950;padding:22px 36px;border-radius:20px;font-size:23px;box-shadow:0 16px 35px #b97a2e44;border:0;cursor:pointer;min-height:72px}
-.cta.dark{background:var(--verde)}.cta.ghost{background:#fff;color:var(--verde);border:3px solid var(--verde);box-shadow:none}
-section{padding:84px 0}h2{font-size:clamp(42px,5.6vw,68px);margin:16px 0 18px}
-.lead{font-size:24px;line-height:1.6;color:var(--gris);max-width:820px}
-.hero{background:radial-gradient(900px 520px at 85% 0%,#2a6a4a,transparent),var(--verde);color:#fff;padding:64px 0 84px;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}
-h1{font-size:clamp(54px,7.4vw,92px);margin:18px 0}.sub{font-size:25px;line-height:1.6;color:#e9e4d6;max-width:620px}
-.selos{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.selo{border:2px solid #ffffff55;border-radius:99px;padding:12px 18px;font-size:18px;font-weight:800;background:#ffffff12}
-.herofig{position:relative}.herofig>img{width:100%;height:640px;object-fit:cover;border-radius:36px;display:block;box-shadow:0 30px 70px #0008}
-.phone{position:absolute;right:-6px;bottom:-26px;width:300px;background:#101613;border-radius:40px;padding:13px;box-shadow:0 28px 60px #0009;transform:rotate(2deg)}
-.screen{background:#f8f5ee;border-radius:32px;padding:24px;min-height:440px;color:var(--tinta)}
-.screen .hola{font-size:15px;color:var(--gris);font-weight:900;text-transform:uppercase;letter-spacing:.14em}
-.screen h3{font-size:32px;margin:10px 0}.ring{width:128px;height:128px;border-radius:50%;background:conic-gradient(var(--salvia) 0 72%,#e5ddcc 72%);display:grid;place-items:center;margin:20px auto}
-.ring i{width:98px;height:98px;background:#fff;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:950;font-size:30px}
-.task{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:16px;margin-top:12px;font-size:20px;font-weight:750}
-.task b{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:var(--menta);display:grid;place-items:center}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px;align-items:stretch}
-.card{background:#fff;border-radius:30px;padding:34px;box-shadow:0 18px 45px #0d2b1f14}
-.card img{width:100%;height:300px;object-fit:cover;border-radius:22px;margin-bottom:24px;display:block}
-.card h3{font-size:34px;margin-bottom:12px}.card p{font-size:22px;color:var(--gris)}
-.tag{display:inline-block;background:var(--menta);color:var(--verde);font-weight:950;border-radius:99px;padding:8px 16px;font-size:16px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
-.dark{background:var(--verde);color:#fff}.dark .lead{color:#dfe8dc}.dark .card{background:#123526;color:#fff}.dark .card p{color:#cfdccf}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:42px}
-.step{background:#fff;border-radius:28px;padding:30px}.step b{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--verde);color:#fff;font-size:30px;margin-bottom:18px}
-.step h3{font-size:28px;margin-bottom:10px}.step p{font-size:21px;color:var(--gris)}
-.sofia{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
-.sofia .foto{position:relative}.sofia .foto img{width:100%;height:560px;object-fit:cover;border-radius:36px;display:block}
-.avatar{position:absolute;left:24px;bottom:24px;background:#fffffff2;border-radius:24px;padding:18px 22px;display:flex;gap:16px;align-items:center;box-shadow:0 18px 40px #0004}
-.avatar i{width:72px;height:72px;border-radius:50%;background:var(--verde);color:var(--menta);display:grid;place-items:center;font-style:normal;font-size:36px;font-weight:950;font-family:Georgia,serif}
-.avatar strong{font-size:26px;display:block}.avatar span{font-size:18px;color:var(--gris)}
-.quote{font-family:Georgia,serif;font-style:italic;font-size:30px;line-height:1.45;margin:22px 0}
-.price{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:42px}
-.plan{background:#fff;border-radius:32px;padding:36px;box-shadow:0 18px 45px #0d2b1f14;display:flex;flex-direction:column}
-.plan.hot{background:var(--verde);color:#fff;transform:translateY(-14px)}
-.plan .valor{font-size:58px;font-weight:950;margin:14px 0}.plan .valor small{font-size:22px;font-weight:800}
-.plan ul{list-style:none;margin:18px 0 28px;display:grid;gap:14px;font-size:22px}.plan li:before{content:'✓ ';font-weight:950;color:var(--dorado)}
-.plan .cta{margin-top:auto;text-align:center}
-.faq{display:grid;gap:16px;margin-top:36px;max-width:900px}
-details{background:#fff;border-radius:22px;padding:26px 30px}summary{font-size:25px;font-weight:900;cursor:pointer}
-details p{margin-top:14px;font-size:22px;color:var(--gris)}
-footer{background:var(--verde);color:#cfdccf;padding:56px 0;font-size:19px}
-.sticky{position:fixed;left:16px;right:16px;bottom:16px;z-index:30;display:none}
-.sticky a{display:block;text-align:center}
-@media(max-width:900px){.hero .wrap,.sofia,.grid2{grid-template-columns:1fr}.grid3,.price{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}
-.herofig>img{height:460px}.phone{position:static;width:auto;margin-top:22px;transform:none}.plan.hot{transform:none}.sticky{display:block}section{padding:60px 0}}
-@media(max-width:560px){.steps{grid-template-columns:1fr}body{font-size:20px}.nav a:not(.btn){display:none}}
-:focus-visible{outline:4px solid var(--dorado);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Test Zenivita Master 60+ — Tu ruta en 2 minutos</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="topbar"><div class="wrap topbar-in"><a class="brand" href="index.html"><span class="brand-mark">Z</span><span><b>Zenivita</b><span>Master 60+</span></span></a><a class="btn small secondary" href="index.html">← Volver</a></div></header>
+<main><section><div class="wrap quiz-shell">
+<div id="quizBox">
+<div class="eyebrow">Test gratis · 6 preguntas · Letra grande</div>
+<h1 style="font-size:clamp(38px,5vw,58px)" id="qTitle"></h1>
+<p class="lead" id="qSub"></p>
+<p><b id="qCount"></b></p><div class="progress"><i id="qBar"></i></div>
+<div class="options" id="qOptions"></div>
+<p style="margin-top:24px"><button class="btn secondary" id="backBtn">← Volver a la pregunta anterior</button></p>
+<p class="muted">Sin diagnóstico y sin pedirte datos médicos. Solo ordenamos tu punto de partida.</p>
+</div>
 
-.qwrap{max-width:860px;margin:auto;padding:56px 24px 90px}
-.bar{height:18px;background:#e5ddcc;border-radius:99px;overflow:hidden;margin:22px 0 10px}.bar i{display:block;height:100%;background:var(--salvia);width:0;transition:width .3s}
-.qcard{background:#fff;border-radius:34px;padding:44px;box-shadow:0 18px 45px #0d2b1f14;margin-top:28px}
-.qcard h2{font-size:clamp(36px,5vw,52px)}
-.opts{display:grid;gap:16px;margin-top:30px}
-.opt{text-align:left;font-size:24px;font-weight:800;padding:24px 28px;border-radius:22px;border:3px solid var(--arena);background:var(--crema);cursor:pointer;min-height:80px;color:var(--tinta)}
-.opt:hover,.opt:focus-visible{border-color:var(--verde);background:#fff}
-.back{background:none;border:0;font-size:21px;font-weight:900;color:var(--verde);cursor:pointer;padding:14px 0}
-.pilar{display:flex;justify-content:space-between;gap:16px;background:var(--crema);border-radius:18px;padding:18px 22px;margin-top:14px;font-size:23px;font-weight:800}
-.check{display:flex;gap:16px;align-items:flex-start;background:var(--crema);border-radius:18px;padding:20px 22px;margin-top:14px;font-size:23px;cursor:pointer}
-.check input{width:34px;height:34px;flex:0 0 34px;accent-color:var(--verde2)}
-</style></head><body><header class='top'><div class='wrap'><div class='logo'>Zenivita<span>●</span><small>MASTER 60+</small></div>
-<nav class='nav'><a href='index.html'>La clínica</a><a href='quiz.html'>Test gratis</a><a href='oferta.html'>Mi ruta</a><a href='area-cliente.html'>Mi espacio</a><a href='en.html'>EN</a><a class='btn' href='quiz.html'>Empezar</a></nav></div></header>
-<div class='qwrap'><div class='kicker'>Test gratuito · Zenivita Master 60+</div>
-<h1 style='font-size:clamp(44px,6vw,68px)'>Descubre tu ruta <em>en 2 minutos</em></h1>
-<p class='lead'>6 preguntas con letra grande. Sin registro y sin compromiso.</p>
-<div class='bar'><i id='bar'></i></div><p id='count' style='font-weight:900;font-size:20px'>Pregunta 1 de 6</p>
-<div class='qcard' id='card'></div>
-<p style='margin-top:24px;color:var(--gris);font-size:19px'>Este test orienta hábitos de bienestar; no es un diagnóstico. PRÉVIA — nada publicado.</p></div>
-<footer><div class='wrap'><p><strong style='color:#fff'>Zenivita Master 60+</strong> · Clínica digital de bienestar natural para mujeres de 60 y más.</p>
-<p style='margin-top:14px'>Contenido educativo de hábitos y bienestar. No es atención médica: no diagnostica, no trata y no reemplaza a tu médico o fisioterapeuta. Ante dolor, mareo o una caída, busca atención profesional.</p>
-<p style='margin-top:14px'>PRÉVIA 28/12/2026 — conceito, nada publicado. Checkout a conferir, nenhum link inventado.</p></div></footer>
+<div id="resultBox" style="display:none">
+<div class="eyebrow">Tu mapa está listo 🌿</div>
+<h1 style="font-size:clamp(40px,5vw,62px)" id="rTitle"></h1>
+<p class="lead" id="rText"></p>
+<div class="signal-result" style="margin:28px 0"><img id="rImg" src="assets/cocina-60.jpg" alt="Tu ruta recomendada"><div>
+<span class="tag">Tus 2 pilares para empezar</span><h3 id="rPillars"></h3>
+<p id="rWhy"></p>
+<div class="bar" style="margin:12px 0"><i id="rBar1" style="width:78%"></i></div>
+<p class="muted" id="rBase"></p>
+</div></div>
+
+<div class="grid2">
+<article class="card"><h3>🎁 Tu Día 1 gratis</h3><p>Así empieza tu ruta mañana. Toca cada paso para probarlo:</p>
+<button class="check-task" onclick="this.classList.toggle('done');this.querySelector('i').textContent=this.classList.contains('done')?'✓':'1'"><i>1</i> Al despertar: 1 vaso de agua + luz del sol</button>
+<button class="check-task" onclick="this.classList.toggle('done');this.querySelector('i').textContent=this.classList.contains('done')?'✓':'2'"><i>2</i> Audio de Sofía: tu plan en 2 minutos</button>
+<button class="check-task" onclick="this.classList.toggle('done');this.querySelector('i').textContent=this.classList.contains('done')?'✓':'3'"><i>3</i> 12 min suaves con silla (o Plan B de 5)</button>
+<button class="check-task" onclick="this.classList.toggle('done');this.querySelector('i').textContent=this.classList.contains('done')?'✓':'4'"><i>4</i> Cena real y ritual de noche</button></article>
+
+<article class="card"><div style="display:flex;gap:16px;align-items:center"><img src="assets/sofia-especialista.jpg" alt="Sofía" style="width:92px;height:92px;object-fit:cover;border-radius:50%"><div><h3 style="margin:0">Sofía te acompaña</h3><p class="muted">Especialista Zenivita</p></div></div>
+<p style="margin-top:16px">“Ya tienes dirección. Ahora solo falta tu espacio: ahí te muestro cada día, te escucho en el check-in y ajustamos sin culpa.”</p>
+<ul class="list"><li>Ruta de 21 días · US$ 14,90 único</li><li>Letra grande + audio diario</li><li>Garantía de 7 días</li></ul>
+<a class="btn" href="oferta.html">Ver mi ruta completa →</a>
+<p style="margin-top:14px"><a href="area-cliente.html">O mira primero tu espacio por dentro</a></p></article>
+</div>
+<p style="margin-top:26px"><button class="btn secondary" onclick="location.reload()">↺ Repetir el test</button></p>
+</div>
+</div></section></main>
+<footer><div class="wrap"><p>Contenido educativo y de bienestar. No sustituye orientación médica. Prévia 28/12/2026 — nada publicado.</p></div></footer>
 <script>
-const Q=[
-{q:'¿Qué te preocupa más hoy?',o:[['La ropa ya no me cierra igual','balanza'],['Me cuestan las escaleras y levantarme','rodilla'],['Tengo miedo de caerme','equilibrio'],['Me siento sin energía','balanza']]},
-{q:'¿Cómo está tu fuerza en las piernas?',o:[['Me levanto de la silla sin manos','equilibrio'],['Uso las manos para apoyarme','rodilla'],['Me cuesta bastante','rodilla'],['No lo sé, nunca lo probé','equilibrio']]},
-{q:'¿Cómo caminas en la calle?',o:[['Con confianza','balanza'],['Despacio, mirando el suelo','equilibrio'],['Evito salir sola','equilibrio'],['Me duelen las rodillas','rodilla']]},
-{q:'¿Y tu comida de cada día?',o:[['Como poca proteína','balanza'],['Como a deshoras','balanza'],['Casi no tomo agua','rodilla'],['Como bastante bien','equilibrio']]},
-{q:'¿Cómo duermes?',o:[['Bien, casi siempre','equilibrio'],['Me despierto varias veces','balanza'],['Me cuesta dormirme','balanza'],['Duermo poco y amanezco cansada','rodilla']]},
-{q:'¿Cuánto tiempo tienes para ti?',o:[['10 minutos al día','rodilla'],['20 minutos al día','equilibrio'],['Media hora o más','balanza'],['Casi nada, cuido a otros','balanza']]}];
-const R={balanza:{t:'La balanza miente',d:'Tu ruta de 21 días para mirar fuerza, medidas y proteína — sin dieta de hambre.',p:['Comida real','Movimiento suave'],dia:['Un vaso de agua al despertar','Proteína en el desayuno: huevo, yogur o queso','10 minutos de caminata suave','Anota cómo te queda la ropa, no solo el peso']},
-rodilla:{t:'Rodillas con dirección',d:'Tu ruta de 21 días de fuerza suave con silla y movilidad, sin impacto.',p:['Movimiento suave','Agua'],dia:['Un vaso de agua al despertar','Levantarte de la silla 5 veces, con apoyo','Caminata corta en terreno plano','Calor o frío local si tu médico lo indicó']},
-equilibrio:{t:'Equilibrio y confianza',d:'Tu ruta de 21 días para moverte en casa y en la calle con más seguridad.',p:['Movimiento suave','Calma'],dia:['Un vaso de agua al despertar','Equilibrio con apoyo en la mesada, 1 minuto','Revisar un pasillo: luz y alfombras sueltas','Caminata acompañada o con bastón si lo usas']}};
-let i=0,score={balanza:0,rodilla:0,equilibrio:0},hist=[];
-const card=document.getElementById('card'),bar=document.getElementById('bar'),count=document.getElementById('count');
-function render(){bar.style.width=(i/Q.length*100)+'%';
- if(i>=Q.length){const k=Object.keys(score).sort((a,b)=>score[b]-score[a])[0],r=R[k];count.textContent='Tu mapa está listo';
-  card.innerHTML='<span class=tag>Tu ruta recomendada</span><h2>'+r.t+'</h2><p class=lead>'+r.d+'</p>'
-  +'<h3 style="font-size:30px;margin-top:30px">Tus 2 pilares para empezar</h3>'
-  +r.p.map(p=>'<div class=pilar><span>★ '+p+'</span><span>empieza aquí</span></div>').join('')
-  +'<h3 style="font-size:30px;margin-top:34px">Tu Día 1, gratis</h3>'
-  +r.dia.map(d=>'<label class=check><input type=checkbox><span>'+d+'</span></label>').join('')
-  +'<div style="margin-top:36px;display:flex;gap:16px;flex-wrap:wrap"><a class=cta href=oferta.html>Ver mi ruta completa →</a>'
-  +'<button class="cta ghost" onclick="reset()">Repetir el test</button></div>'
-  +'<p style="margin-top:20px;color:var(--gris)">Sofía te acompaña en cada paso, con letra grande y sin prisa.</p>';return;}
- count.textContent='Pregunta '+(i+1)+' de '+Q.length;
- card.innerHTML=(i>0?'<button class=back onclick="back()">← Volver</button>':'')
- +'<h2>'+Q[i].q+'</h2><div class=opts>'
- +Q[i].o.map((o,j)=>'<button class=opt onclick="ans('+j+')">'+o[0]+'</button>').join('')+'</div>';}
-function ans(j){const k=Q[i].o[j][1];score[k]++;hist.push(k);i++;render();}
-function back(){if(i>0){i--;score[hist.pop()]--;render();}}
-function reset(){i=0;score={balanza:0,rodilla:0,equilibrio:0};hist=[];render();}
+const qs=[
+{t:'¿Qué te pesa más hoy?',s:'Elige una. La clínica empieza por ahí.',o:[
+['La balanza no se mueve','Como poco y me siento hinchada','balanza'],
+['Rodillas y escaleras','Me cuesta levantarme de la silla','rodillas'],
+['Miedo a caerme','Camino agarrándome de todo','equilibrio'],
+['Cansancio y mal sueño','Despierto sin energía','balanza']]},
+{t:'¿Cómo está tu movimiento?',s:'Sin juzgar. Esto define tu nivel inicial.',o:[
+['Casi no me muevo','La mayor parte del día sentada','rodillas'],
+['Camino un poco','Vueltas cortas, con pausas','equilibrio'],
+['Me muevo en casa','Mercado, cocina, nietos','balanza'],
+['Ya hago ejercicio','Quiero dirección y constancia','balanza']]},
+{t:'¿Qué prefieres para empezar?',s:'Todo tiene versión sentada.',o:[
+['Sentada, con silla','Segura y a mi ritmo','rodillas'],
+['De pie, con apoyo','Junto a una pared o mueble','equilibrio'],
+['Caminando','Al aire libre si se puede','equilibrio'],
+['Mezcla suave','Un poco de todo, sin impacto','balanza']]},
+{t:'¿Cómo comes en un día normal?',s:'Esto ordena tu pilar de comida real.',o:[
+['Como poco y desordenado','Salto comidas y pico después','balanza'],
+['Como en casa, parecido siempre','Quiero variedad simple','balanza'],
+['Cocino para la familia','Necesito ideas para todos','balanza'],
+['Como fuera seguido','Necesito opciones prácticas','balanza']]},
+{t:'¿Cuánto tiempo tienes al día?',s:'Tu plan se adapta a tu vida, no al revés.',o:[
+['5 minutos','Empezar muy suave','rodillas'],
+['12 minutos','El ritmo Master ideal','balanza'],
+['20 minutos o más','Quiero avanzar con calma','equilibrio'],
+['Depende del día','Necesito Plan B siempre','equilibrio']]},
+{t:'¿Qué quieres sentir en 21 días?',s:'Tu meta manda. Sin promesas milagrosas.',o:[
+['Más ligera y con dirección','Ordenar comida y rutina','balanza'],
+['Más fuerte para mi vida','Escaleras, mercado, nietos','rodillas'],
+['Más segura al caminar','Salir sin miedo','equilibrio'],
+['Más energía y mejor sueño','Descansar de verdad','balanza']]}];
+const routes={
+balanza:{title:'Tu ruta: La balanza miente · 21 días',img:'assets/cocina-60.jpg',pillars:'Comida real + Agua',text:'Comida real sin dieta imposible, agua con dirección y fuerza suave para cuidar tu músculo. Tu peso es un dato, no tu valor.',why:'Por qué esta ruta para ti: tu señal principal es la balanza y tu rutina. Empezamos ordenando el plato y el día, sin prohibiciones imposibles.',base:'Base de apoyo: Sol y aire + Descanso'},
+rodillas:{title:'Tu ruta: Rodillas con dirección · 21 días',img:'assets/fuerza-60.jpg',pillars:'Movimiento suave + Constancia acompañada',text:'Fuerza con silla en 12 minutos, movilidad y confianza para escaleras, mercado y nietos. Sentada o de pie, tú eliges.',why:'Por qué esta ruta para ti: tu señal principal es la fuerza para tu vida diaria. Empezamos suave, con apoyo y Plan B siempre.',base:'Base de apoyo: Comida real + Calma'},
+equilibrio:{title:'Tu ruta: Equilibrio y confianza · 21 días',img:'assets/caminata-60.jpg',pillars:'Movimiento suave + Ritmo diario',text:'Equilibrio con apoyo, casa segura y caminata progresiva. Volver a salir y moverte sin miedo, paso a paso.',why:'Por qué esta ruta para ti: tu señal principal es la seguridad al moverte. Empezamos junto a una silla o pared, sin apuro.',base:'Base de apoyo: Agua + Descanso'}};
+let i=0,answers=[];
+const $=id=>document.getElementById(id);
+function render(){
+ const q=qs[i];$('qTitle').textContent=q.t;$('qSub').textContent=q.s;
+ $('qCount').textContent='Pregunta '+(i+1)+' de '+qs.length;
+ $('qBar').style.width=((i)/qs.length*100)+'%';
+ $('backBtn').style.visibility=i?'visible':'hidden';
+ $('qOptions').innerHTML=q.o.map((o,n)=>`<button class="option" data-r="${o[2]}">${o[0]}<span>${o[1]}</span></button>`).join('');
+ document.querySelectorAll('.option').forEach(b=>b.onclick=()=>{answers[i]=b.dataset.r;i++;i<qs.length?render():result();window.scrollTo({top:0,behavior:'smooth'});});
+}
+$('backBtn').onclick=()=>{if(i>0){i--;render();}};
+function result(){
+ const count={};answers.forEach(a=>count[a]=(count[a]||0)+1);
+ const key=Object.keys(count).sort((a,b)=>count[b]-count[a])[0]||'balanza';
+ const r=routes[key];
+ $('quizBox').style.display='none';$('resultBox').style.display='block';
+ $('rTitle').textContent=r.title;$('rText').textContent=r.text;$('rImg').src=r.img;
+ $('rPillars').textContent=r.pillars;$('rWhy').textContent=r.why;$('rBase').textContent=r.base;
+}
 render();
 </script></body></html>

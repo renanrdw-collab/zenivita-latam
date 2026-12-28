@@ -1,200 +1,162 @@
-<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
-<title>Mi espacio — Zenivita Master 60+</title><style>
-:root{--verde:#0d2b1f;--verde2:#174532;--menta:#bfe3c8;--salvia:#7fae8c;--crema:#f8f4ea;--arena:#eadfc9;--dorado:#b97a2e;--tinta:#14231a;--gris:#43544a}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--crema);color:var(--tinta);font-size:21px;line-height:1.6}
-h1,h2,h3{letter-spacing:-.03em;line-height:1.05}em{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--dorado)}
-.wrap{max-width:1160px;margin:auto;padding:0 24px}
-.top{position:sticky;top:0;z-index:20;background:#0d2b1ff2;backdrop-filter:blur(12px);color:#fff}
-.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;gap:16px;flex-wrap:wrap}
-.logo{font-size:32px;font-weight:950}.logo span{color:var(--menta)}.logo small{display:block;font-size:14px;letter-spacing:.22em;color:var(--menta);font-weight:900}
-.nav{display:flex;gap:22px;align-items:center;font-size:19px;flex-wrap:wrap}.nav a{color:#fff;text-decoration:none;font-weight:700}
-.nav .btn{background:#fff;color:var(--verde);padding:14px 24px;border-radius:99px;font-weight:950}
-.kicker{text-transform:uppercase;letter-spacing:.2em;font-size:15px;font-weight:950;color:var(--dorado)}
-.cta{display:inline-block;background:var(--dorado);color:#fff;text-decoration:none;font-weight:950;padding:22px 36px;border-radius:20px;font-size:23px;box-shadow:0 16px 35px #b97a2e44;border:0;cursor:pointer;min-height:72px}
-.cta.dark{background:var(--verde)}.cta.ghost{background:#fff;color:var(--verde);border:3px solid var(--verde);box-shadow:none}
-section{padding:84px 0}h2{font-size:clamp(42px,5.6vw,68px);margin:16px 0 18px}
-.lead{font-size:24px;line-height:1.6;color:var(--gris);max-width:820px}
-.hero{background:radial-gradient(900px 520px at 85% 0%,#2a6a4a,transparent),var(--verde);color:#fff;padding:64px 0 84px;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}
-h1{font-size:clamp(54px,7.4vw,92px);margin:18px 0}.sub{font-size:25px;line-height:1.6;color:#e9e4d6;max-width:620px}
-.selos{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.selo{border:2px solid #ffffff55;border-radius:99px;padding:12px 18px;font-size:18px;font-weight:800;background:#ffffff12}
-.herofig{position:relative}.herofig>img{width:100%;height:640px;object-fit:cover;border-radius:36px;display:block;box-shadow:0 30px 70px #0008}
-.phone{position:absolute;right:-6px;bottom:-26px;width:300px;background:#101613;border-radius:40px;padding:13px;box-shadow:0 28px 60px #0009;transform:rotate(2deg)}
-.screen{background:#f8f5ee;border-radius:32px;padding:24px;min-height:440px;color:var(--tinta)}
-.screen .hola{font-size:15px;color:var(--gris);font-weight:900;text-transform:uppercase;letter-spacing:.14em}
-.screen h3{font-size:32px;margin:10px 0}.ring{width:128px;height:128px;border-radius:50%;background:conic-gradient(var(--salvia) 0 72%,#e5ddcc 72%);display:grid;place-items:center;margin:20px auto}
-.ring i{width:98px;height:98px;background:#fff;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:950;font-size:30px}
-.task{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:16px;margin-top:12px;font-size:20px;font-weight:750}
-.task b{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:var(--menta);display:grid;place-items:center}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px;align-items:stretch}
-.card{background:#fff;border-radius:30px;padding:34px;box-shadow:0 18px 45px #0d2b1f14}
-.card img{width:100%;height:300px;object-fit:cover;border-radius:22px;margin-bottom:24px;display:block}
-.card h3{font-size:34px;margin-bottom:12px}.card p{font-size:22px;color:var(--gris)}
-.tag{display:inline-block;background:var(--menta);color:var(--verde);font-weight:950;border-radius:99px;padding:8px 16px;font-size:16px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
-.dark{background:var(--verde);color:#fff}.dark .lead{color:#dfe8dc}.dark .card{background:#123526;color:#fff}.dark .card p{color:#cfdccf}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:42px}
-.step{background:#fff;border-radius:28px;padding:30px}.step b{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--verde);color:#fff;font-size:30px;margin-bottom:18px}
-.step h3{font-size:28px;margin-bottom:10px}.step p{font-size:21px;color:var(--gris)}
-.sofia{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
-.sofia .foto{position:relative}.sofia .foto img{width:100%;height:560px;object-fit:cover;border-radius:36px;display:block}
-.avatar{position:absolute;left:24px;bottom:24px;background:#fffffff2;border-radius:24px;padding:18px 22px;display:flex;gap:16px;align-items:center;box-shadow:0 18px 40px #0004}
-.avatar i{width:72px;height:72px;border-radius:50%;background:var(--verde);color:var(--menta);display:grid;place-items:center;font-style:normal;font-size:36px;font-weight:950;font-family:Georgia,serif}
-.avatar strong{font-size:26px;display:block}.avatar span{font-size:18px;color:var(--gris)}
-.quote{font-family:Georgia,serif;font-style:italic;font-size:30px;line-height:1.45;margin:22px 0}
-.price{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:42px}
-.plan{background:#fff;border-radius:32px;padding:36px;box-shadow:0 18px 45px #0d2b1f14;display:flex;flex-direction:column}
-.plan.hot{background:var(--verde);color:#fff;transform:translateY(-14px)}
-.plan .valor{font-size:58px;font-weight:950;margin:14px 0}.plan .valor small{font-size:22px;font-weight:800}
-.plan ul{list-style:none;margin:18px 0 28px;display:grid;gap:14px;font-size:22px}.plan li:before{content:'✓ ';font-weight:950;color:var(--dorado)}
-.plan .cta{margin-top:auto;text-align:center}
-.faq{display:grid;gap:16px;margin-top:36px;max-width:900px}
-details{background:#fff;border-radius:22px;padding:26px 30px}summary{font-size:25px;font-weight:900;cursor:pointer}
-details p{margin-top:14px;font-size:22px;color:var(--gris)}
-footer{background:var(--verde);color:#cfdccf;padding:56px 0;font-size:19px}
-.sticky{position:fixed;left:16px;right:16px;bottom:16px;z-index:30;display:none}
-.sticky a{display:block;text-align:center}
-@media(max-width:900px){.hero .wrap,.sofia,.grid2{grid-template-columns:1fr}.grid3,.price{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}
-.herofig>img{height:460px}.phone{position:static;width:auto;margin-top:22px;transform:none}.plan.hot{transform:none}.sticky{display:block}section{padding:60px 0}}
-@media(max-width:560px){.steps{grid-template-columns:1fr}body{font-size:20px}.nav a:not(.btn){display:none}}
-:focus-visible{outline:4px solid var(--dorado);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mi espacio — Zenivita Master 60+</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="app-shell">
+<aside class="sidebar">
+<a class="brand" href="index.html"><span class="brand-mark" style="background:#fff;color:var(--deep)">Z</span><span><b>Zenivita</b><span style="color:#ffd9c9">Master 60+</span></span></a>
+<div style="display:flex;gap:14px;align-items:center;margin-top:30px"><img src="assets/sofia-especialista.jpg" alt="Sofía" style="width:64px;height:64px;border-radius:50%;object-fit:cover"><div><b>Sofía</b><br><span style="opacity:.85;font-size:16px">Tu especialista</span></div></div>
+<nav class="side-nav" id="sideNav">
+<button class="active" data-s="hoy">🏠 Hoy</button><button data-s="cal">📅 Calendario</button><button data-s="pilares">🌿 Mis pilares</button><button data-s="msg">💬 Mensajes <span id="badge">●</span></button><button data-s="prog">📈 Progreso</button><button data-s="biblio">📚 Biblioteca</button>
+</nav>
+<p style="opacity:.85;font-size:16px;margin-top:30px">Ritmo Zenivita: máx. 2 avisos gentiles al día. Si ya registraste, silencio.</p>
+</aside>
 
-body{font-size:22px}.app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
-.side{background:var(--verde);color:#fff;padding:34px 26px;position:sticky;top:0;height:100vh}
-.side .logo{margin-bottom:36px}.snav{display:grid;gap:10px}
-.snav button{text-align:left;background:none;border:0;color:#dfe8dc;font-size:24px;font-weight:850;padding:20px 22px;border-radius:20px;cursor:pointer;min-height:72px}
-.snav button.on{background:#ffffff1c;color:#fff}.snav .badge{background:var(--dorado);color:#fff;border-radius:99px;padding:2px 12px;font-size:18px;margin-left:8px}
-.main{padding:44px;max-width:980px}.screen2{display:none}.screen2.on{display:block}
-.big{font-size:clamp(42px,5.4vw,64px);margin:12px 0 16px}
-.panel{background:#fff;border-radius:30px;padding:34px;box-shadow:0 18px 45px #0d2b1f12;margin-top:26px}
-.panel h3{font-size:32px;margin-bottom:14px}
-.row{display:flex;gap:18px;align-items:center;background:var(--crema);border-radius:20px;padding:22px;margin-top:14px;font-size:23px;font-weight:800;cursor:pointer}
-.row input{width:38px;height:38px;flex:0 0 38px;accent-color:var(--verde2)}
-.ringwrap{display:flex;gap:34px;align-items:center;flex-wrap:wrap}
-.ring2{width:190px;height:190px;border-radius:50%;background:conic-gradient(var(--salvia) 0 50%,#e5ddcc 50%);display:grid;place-items:center;flex:0 0 190px}
-.ring2 i{width:148px;height:148px;background:#fff;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:950;font-size:42px}
-.water{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
-.water button{width:72px;height:72px;border-radius:20px;border:3px solid var(--arena);background:#fff;font-size:32px;cursor:pointer}
-.water button.full{background:var(--menta);border-color:var(--salvia)}
-.mood{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px}
-.mood button{font-size:23px;font-weight:900;padding:20px 26px;border-radius:20px;border:3px solid var(--arena);background:#fff;cursor:pointer;min-height:72px}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;margin-top:18px}
-.days button{padding:20px 6px;border-radius:20px;border:3px solid var(--arena);background:#fff;font-size:21px;font-weight:900;cursor:pointer;min-height:88px}
-.days button.on{background:var(--verde);color:#fff;border-color:var(--verde)}
-.bar2{height:24px;background:#e5ddcc;border-radius:99px;overflow:hidden;margin-top:10px}.bar2 i{display:block;height:100%;background:var(--salvia)}
-.pil{margin-top:24px}.pil .lab{display:flex;justify-content:space-between;font-size:24px;font-weight:900}
-.chat{display:grid;gap:16px;margin-top:18px}
-.msg{max-width:82%;padding:22px 26px;border-radius:26px;font-size:23px;line-height:1.55}
-.msg.sofia{background:var(--crema);border-bottom-left-radius:8px}.msg.me{background:var(--verde);color:#fff;margin-left:auto;border-bottom-right-radius:8px}
-.quick{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
-.quick button{font-size:22px;font-weight:900;padding:18px 24px;border-radius:99px;border:3px solid var(--verde);background:#fff;color:var(--verde);cursor:pointer;min-height:68px}
-.lib{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
-.lib .card img{height:220px}
-.toggle{display:flex;justify-content:space-between;align-items:center;gap:18px;background:var(--crema);border-radius:20px;padding:22px;margin-top:14px;font-size:23px;font-weight:850}
-.toggle button{font-size:21px;font-weight:950;padding:16px 26px;border-radius:99px;border:0;cursor:pointer;background:#d8cfba;color:var(--tinta);min-height:64px}
-.toggle button.on{background:var(--verde2);color:#fff}
-.bottomnav{display:none}
-@media(max-width:900px){.app{grid-template-columns:1fr}.side{display:none}.main{padding:28px 20px 130px}.lib{grid-template-columns:1fr}
-.bottomnav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--verde);z-index:40;padding:10px 4px calc(10px + env(safe-area-inset-bottom))}
-.bottomnav button{background:none;border:0;color:#cfdccf;font-size:15px;font-weight:900;padding:12px 2px;cursor:pointer;min-height:64px}
-.bottomnav button.on{color:#fff;background:#ffffff22;border-radius:16px}}
-</style></head><body>
-<div class='app'><aside class='side'><div class='logo'>Zenivita<span>●</span><small>MASTER 60+</small></div>
-<nav class='snav' id='snav'>
-<button class='on' data-s='hoy'>🏠 Hoy</button><button data-s='cal'>📅 Calendario</button>
-<button data-s='pil'>🌿 Mis pilares</button><button data-s='msg'>💬 Mensajes <span class='badge' id='badge'>1</span></button>
-<button data-s='pro'>📈 Progreso</button><button data-s='lib'>📚 Biblioteca</button></nav>
-<p style='margin-top:34px;color:#b9cbb9;font-size:18px'>Letra grande · botones grandes<br>Mockup sin login real</p></aside>
+<main class="app-main">
+<!-- HOY -->
+<section class="screen active" id="s-hoy" style="padding:0">
+<div class="eyebrow">Día 4 de 21 · Ruta Rodillas con dirección</div>
+<h1 style="font-size:clamp(40px,5vw,60px)">Hola, María 🌿<br>Hoy toca fuerza suave.</h1>
+<div class="app-grid">
+<div>
+<article class="card">
+<div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><div class="ring" id="ring" style="width:130px;height:130px"><b id="ringTxt" style="width:96px;height:96px;font-size:26px">50%</b></div>
+<div><h3>Tu constancia de hoy</h3><p class="muted" id="taskCount">2 de 4 pasos listos</p><p>Sin perfección. Constancia tranquila.</p></div></div>
+<button class="check-task done" onclick="toggleTask(this)"><i>✓</i> 7:00 · Agua + sol de la mañana</button>
+<button class="check-task done" onclick="toggleTask(this)"><i>✓</i> 7:05 · Audio de Sofía (2 min)</button>
+<button class="check-task" onclick="toggleTask(this)"><i>3</i> 17:30 · Fuerza con silla · 12 min</button>
+<button class="check-task" onclick="toggleTask(this)"><i>4</i> 22:00 · Cena real + ritual de noche</button>
+<p><a class="btn secondary" href="#" onclick="alert('Plan B activado: 5 minutos sentada, sin culpa. Sofía ajusta tu calendario.');return false">Hoy no puedo: Plan B de 5 min</a></p>
+</article>
+<article class="card" style="margin-top:24px"><h3>💧 Tu agua de hoy</h3><p>Toca cada vaso que tomes.</p><div class="water" id="water"></div><p class="muted" id="waterTxt">5 de 8 vasos</p></article>
+<article class="card" style="margin-top:24px"><h3>¿Cómo amaneciste?</h3><div class="quick">
+<button onclick="checkin('Con energía')">☀️ Con energía</button><button onclick="checkin('Normal')">🙂 Normal</button><button onclick="checkin('Cansada')">🌙 Cansada</button><button onclick="checkin('Con dolor')">⚠️ Con dolor</button></div>
+<p id="checkinReply" style="margin-top:16px"></p></article>
+</div>
+<div>
+<article class="card" style="padding:0;overflow:hidden"><img src="assets/clinica-moderna.jpg" alt="Clínica Zenivita" style="height:240px;width:100%;object-fit:cover"><div style="padding:24px"><span class="tag">La pizarra de Sofía</span><h3>Rodillas: el error de apurarse</h3><p>Video de 55 segundos con subtítulos y letra grande.</p><a class="btn small" href="#" onclick="return false">▶ Ver con Sofía</a></div></article>
+<article class="card" style="margin-top:24px"><div style="display:flex;gap:14px;align-items:center"><img src="assets/sofia-especialista.jpg" alt="Sofía" style="width:72px;height:72px;border-radius:50%;object-fit:cover"><h3 style="margin:0">Mensaje de Sofía</h3></div>
+<p style="margin-top:14px">“María, ayer completaste tu Plan B y eso también cuenta. Hoy subimos solo un paso. Estoy aquí.”</p>
+<button class="btn small secondary" onclick="showScreen('msg')">Responder a Sofía</button></article>
+<article class="card" style="margin-top:24px;background:var(--deep);color:#fff"><h3 style="color:#fff">Club Master</h3><p>Al terminar tu ruta, sigue con ruta mensual, biblioteca completa y check-ins.</p><p class="price" style="color:#fff;font-size:40px">US$ 19,90/mes</p><a class="btn small" href="oferta.html">Ver el Club</a></article>
+</div></div>
+</section>
 
-<main class='main'>
-<section class='screen2 on' id='s-hoy'><div class='kicker'>Ruta Equilibrio · Día 4 de 21</div>
-<h1 class='big'>Hola, Carmen 🌿</h1><p class='lead'>Hoy es un día tranquilo: 3 pasos, sin prisa.</p>
-<div class='panel ringwrap'><div class='ring2' id='ring'><i id='ringpct'>50%</i></div>
-<div style='flex:1;min-width:280px'><h3>Tu constancia de hoy</h3><p id='ringtxt' style='color:var(--gris)'>2 de 4 pasos listos. Vas muy bien.</p></div></div>
-<div class='panel'><h3>Plan de hoy</h3>
-<label class='row'><input type='checkbox' class='taskc' checked><span>💧 Vaso de agua al despertar</span></label>
-<label class='row'><input type='checkbox' class='taskc' checked><span>🚶‍♀️ Caminata suave · 15 minutos</span></label>
-<label class='row'><input type='checkbox' class='taskc'><span>🪑 Fuerza con silla · 10 minutos</span></label>
-<label class='row'><input type='checkbox' class='taskc'><span>🥚 Proteína en el almuerzo</span></label></div>
-<div class='panel'><h3>Tu agua de hoy</h3><p style='color:var(--gris)'>Toca un vaso cada vez que tomes agua.</p>
-<div class='water' id='water'></div><p id='watertxt' style='margin-top:14px;font-weight:900'>4 de 8 vasos</p></div>
-<div class='panel'><h3>¿Cómo amaneciste?</h3><div class='mood'>
-<button onclick="mood(this,'Qué alegría, Carmen. Hoy aprovechamos esa energía con calma.')">😊 Con energía</button>
-<button onclick="mood(this,'Día tranquilo entonces: pasos cortitos y descanso sin culpa.')">😐 Normal</button>
-<button onclick="mood(this,'Siento que hoy cueste. Haz solo el paso 1 y descansa; mañana seguimos.')">😔 Cansada</button></div>
-<p id='moodreply' style='margin-top:18px;font-family:Georgia,serif;font-style:italic;font-size:25px'></p></div>
-<div class='panel' style='background:var(--verde);color:#fff'><h3>Club Master · US$ 19,90/mes</h3>
-<p style='color:#dfe8dc;font-size:23px'>Al terminar tu ruta, sigue con una ruta nueva cada mes y check-ins con Sofía.</p>
-<div style='margin-top:20px'><a class='cta' href='oferta.html'>Conocer el Club</a></div></div></section>
+<!-- CALENDARIO -->
+<section class="screen" id="s-cal" style="padding:0">
+<div class="eyebrow">Calendario · Semana 1</div><h1 style="font-size:52px">Tu semana, sin apuro</h1>
+<div class="tabs" id="days"></div>
+<article class="card"><h3 id="dayTitle">Día 4 · Hoy · Fuerza suave</h3><p id="dayText">12 minutos con silla, agua con dirección y ritual de noche. Plan B siempre visible.</p>
+<ul class="list"><li>7:00 Agua + sol + audio de Sofía</li><li>13:00 Plato real con proteína</li><li>17:30 Fuerza suave o Plan B</li><li>22:00 Ritual de noche + check-in</li></ul></article>
+<article class="card" style="margin-top:24px"><h3>🔔 Ritmo Zenivita</h3><p>Avisos gentiles, máximo 2 al día. Si ya registraste, la clínica guarda silencio.</p>
+<button class="check-task done" onclick="toggleTask(this)"><i>✓</i> Avisarme en mi celular</button>
+<button class="check-task" onclick="toggleTask(this)"><i>2</i> Resumen semanal para mi familia</button>
+<p class="muted">WhatsApp de acompañamiento solo en el plan Cercano, con tu autorización.</p></article>
+</section>
 
-<section class='screen2' id='s-cal'><div class='kicker'>Calendario</div><h1 class='big'>Tu semana</h1>
-<div class='panel'><div class='days' id='days'></div><p id='daytxt' style='margin-top:20px;font-size:24px;font-weight:850'>Día 4 · Hoy: fuerza con silla y caminata suave.</p></div>
-<div class='panel'><h3>Ritmo Zenivita · avisos gentiles</h3><p style='color:var(--gris)'>Máximo 2 por día. Si ya registraste, silencio.</p>
-<div class='toggle'><span>🌅 Aviso de la mañana · 8:00</span><button class='on' onclick='tog(this)'>Activado</button></div>
-<div class='toggle'><span>🌙 Cierre del día · 20:00</span><button onclick='tog(this)'>Apagado</button></div>
-<p style='margin-top:16px;color:var(--gris);font-size:20px'>WhatsApp solo en Acompañamiento Cercano, con tu autorización.</p></div></section>
+<!-- PILARES -->
+<section class="screen" id="s-pilares" style="padding:0">
+<div class="eyebrow">Mis pilares</div><h1 style="font-size:52px">Empiezas por dos. La clínica suma el resto.</h1>
+<div class="grid2" id="pillarGrid"></div>
+</section>
 
-<section class='screen2' id='s-pil'><div class='kicker'>Mis pilares</div><h1 class='big'>Tus 2 pilares ★</h1>
-<div class='panel' id='pilares'></div>
-<p style='margin-top:20px;color:var(--gris)'>Avance de hábitos, no un diagnóstico. Tu médico sigue siendo tu médico.</p></section>
+<!-- MENSAJES -->
+<section class="screen" id="s-msg" style="padding:0">
+<div class="eyebrow">Mensajes</div><h1 style="font-size:52px">Habla con Sofía</h1>
+<article class="card"><div class="chat" id="chat">
+<div class="bubble"><b>Sofía 🌿</b><br>Hola, María. ¿Cómo amaneciste hoy? Recuerda: constancia tranquila vale más que perfección.</div>
+</div>
+<div class="quick" style="margin-top:20px">
+<button onclick="sendMsg('¡Hecho! ✅','¡Eso, María! Paso registrado. Tu constancia crece sin culpa.')">¡Hecho! ✅</button>
+<button onclick="sendMsg('Hoy estoy cansada','Gracias por decirme. Activamos Plan B de 5 min y mañana retomamos suave.')">Hoy estoy cansada</button>
+<button onclick="sendMsg('Me duele la rodilla','Paremos el ejercicio de hoy. Si el dolor sigue o empeora, consulta a tu médico. Yo ajusto tu plan.')">Me duele la rodilla</button>
+</div>
+<p class="muted" style="margin-top:16px">Respuestas de acompañamiento de ejemplo (mockup). Sofía no hace diagnósticos.</p></article>
+</section>
 
-<section class='screen2' id='s-msg'><div class='kicker'>Mensajes</div><h1 class='big'>Con Sofía 💬</h1>
-<div class='panel'><div class='chat' id='chat'>
-<div class='msg sofia'>Hola, Carmen 🌿 ¿Cómo te fue con la caminata de hoy?</div></div>
-<div class='quick'><button onclick="reply('¡Hecho! ✅','¡Qué bien! Mañana repetimos, pasito a pasito.')">¡Hecho! ✅</button>
-<button onclick="reply('Hoy no pude','No pasa nada. Mañana es otro día; descansa sin culpa.')">Hoy no pude</button>
-<button onclick="reply('Tengo una duda','Cuéntame con calma, te leo. Si es de salud, también pregúntale a tu médico.')">Tengo una duda</button></div>
-<p style='margin-top:18px;color:var(--gris);font-size:20px'>Respuestas de ejemplo en este mockup. Acompañamiento de hábitos, no atención médica.</p></div></section>
+<!-- PROGRESO -->
+<section class="screen" id="s-prog" style="padding:0">
+<div class="eyebrow">Progreso</div><h1 style="font-size:52px">Tu constancia se ve</h1>
+<div class="grid3">
+<article class="card"><p class="price">4</p><p>días de ruta completados</p></article>
+<article class="card"><p class="price">68%</p><p>constancia de la semana</p></article>
+<article class="card"><p class="price">3</p><p>días seguidos de check-in 🔥</p></article>
+</div>
+<article class="card" style="margin-top:24px"><h3>Últimos 14 días</h3><div id="chart" style="display:flex;gap:8px;align-items:flex-end;height:180px;margin-top:18px"></div><p class="muted">Cada barra es un día con al menos un paso. Los días de Plan B también cuentan.</p></article>
+<article class="card" style="margin-top:24px"><h3>🏆 Tus conquistas</h3><ul class="list"><li>✓ Primer check-in con Sofía</li><li>✓ Lista de mercado Semana 1</li><li>✓ 3 días seguidos de constancia</li><li>🔒 Terminar la Fase 1 · Ordenar</li></ul>
+<a class="btn" href="oferta.html">Seguir en el Club Master →</a></article>
+</section>
 
-<section class='screen2' id='s-pro'><div class='kicker'>Progreso</div><h1 class='big'>Tu constancia 📈</h1>
-<div class='panel'><h3>Últimos 14 días</h3><div id='chart' style='display:flex;gap:8px;align-items:flex-end;height:180px;margin-top:20px'></div>
-<p style='margin-top:16px;font-size:23px'><strong>11 de 14 días</strong> con al menos un paso. Eso es constancia de verdad.</p></div>
-<div class='panel'><h3>Tus conquistas</h3>
-<div class='row'>🏅 Primera semana completa</div><div class='row'>🚶‍♀️ 5 caminatas seguidas</div><div class='row'>🛒 Lista de mercado Master</div></div></section>
+<!-- BIBLIOTECA -->
+<section class="screen" id="s-biblio" style="padding:0">
+<div class="eyebrow">Biblioteca</div><h1 style="font-size:52px">Todo en letra grande</h1>
+<div class="tabs" id="libTabs">
+<button class="tab active" data-f="all">Todo</button><button class="tab" data-f="ruta">Mi ruta</button><button class="tab" data-f="cocina">Cocina</button><button class="tab" data-f="descanso">Descanso</button><button class="tab" data-f="pizarra">La pizarra</button>
+</div>
+<div class="grid3" id="libGrid"></div>
+</section>
 
-<section class='screen2' id='s-lib'><div class='kicker'>Biblioteca</div><h1 class='big'>Para leer y escuchar 📚</h1>
-<div class='lib'>
-<article class='card'><img src='assets/cocina-60.jpg' alt='Cocina casera'><span class='tag'>Mi ruta</span><h3>La balanza miente</h3><p>Guía en letra grande + audio.</p></article>
-<article class='card'><img src='assets/parque-60.jpg' alt='Parque'><span class='tag'>Mi ruta</span><h3>Rodillas con dirección</h3><p>Fuerza suave con silla, paso a paso.</p></article>
-<article class='card'><img src='assets/caminata-60.jpg' alt='Caminata'><span class='tag'>Mi ruta</span><h3>Equilibrio y confianza</h3><p>Casa segura y caminata con dirección.</p></article>
-<article class='card'><img src='assets/flores-60.jpg' alt='Flores'><span class='tag'>Club 🔒</span><h3>La pizarra de Sofía</h3><p>Lección semanal en video, un solo tema.</p></article>
-</div></section>
-<p style='margin-top:40px;color:var(--gris);font-size:19px'>PRÉVIA 28/12/2026 — mockup interactivo, estado solo en tu aparato, sin login real ni datos en servidor.</p>
-</main></div>
-<nav class='bottomnav' id='bnav'>
-<button class='on' data-s='hoy'>🏠<br>Hoy</button><button data-s='cal'>📅<br>Semana</button><button data-s='pil'>🌿<br>Pilares</button>
-<button data-s='msg'>💬<br>Sofía</button><button data-s='pro'>📈<br>Progreso</button><button data-s='lib'>📚<br>Biblioteca</button></nav>
-
+<footer style="padding:36px 0 20px"><p>Mockup interactivo de Mi espacio Zenivita Master 60+ — sin login real ni datos en servidor. Estado demo solo en tu aparato. Prévia 28/12/2026.</p></footer>
+</main>
+</div>
+<nav class="bottom-nav" id="bottomNav">
+<button class="active" data-s="hoy">🏠<br>Hoy</button><button data-s="cal">📅<br>Días</button><button data-s="pilares">🌿<br>Pilares</button><button data-s="msg">💬<br>Sofía</button><button data-s="prog">📈<br>Avance</button><button data-s="biblio">📚<br>Libros</button>
+</nav>
 <script>
-function go(s){document.querySelectorAll('.screen2').forEach(e=>e.classList.toggle('on',e.id==='s-'+s));
-document.querySelectorAll('#snav button,#bnav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
-if(s==='msg'){const b=document.getElementById('badge');if(b)b.style.display='none';}window.scrollTo(0,0);}
-document.querySelectorAll('#snav button,#bnav button').forEach(b=>b.onclick=()=>go(b.dataset.s));
-function ring(){const t=[...document.querySelectorAll('.taskc')],done=t.filter(x=>x.checked).length,p=Math.round(done/t.length*100);
-document.getElementById('ring').style.background='conic-gradient(var(--salvia) 0 '+p+'%,#e5ddcc '+p+'%)';
-document.getElementById('ringpct').textContent=p+'%';
-document.getElementById('ringtxt').textContent=done+' de '+t.length+' pasos listos. '+(p===100?'¡Día completo, Carmen!':'Vas muy bien.');}
-document.querySelectorAll('.taskc').forEach(c=>c.onchange=ring);ring();
-let vasos=4;const w=document.getElementById('water');
-function water(){w.innerHTML='';for(let i=0;i<8;i++){const b=document.createElement('button');b.textContent='💧';b.className=i<vasos?'full':'';
-b.setAttribute('aria-label','Vaso '+(i+1));b.onclick=()=>{vasos=i+1;water();};w.appendChild(b);}
-document.getElementById('watertxt').textContent=vasos+' de 8 vasos';}
-water();
-function mood(btn,txt){document.getElementById('moodreply').textContent='Sofía: '+txt;}
-const dias=['Lun ✓','Mar ✓','Mié ✓','Jue ●','Vie ○','Sáb ○','Dom ○'];
-const dtxt=['Día 1 · Ordenar: agua y caminata corta.','Día 2 · Proteína en cada comida.','Día 3 · Equilibrio con apoyo.','Día 4 · Hoy: fuerza con silla y caminata suave.','Día 5 · Mañana: mercado Master y descanso.','Día 6 · Caminata acompañada.','Día 7 · Cierre de semana con Sofía.'];
-const dd=document.getElementById('days');
-dias.forEach((d,i)=>{const b=document.createElement('button');b.textContent=d;if(i===3)b.className='on';
-b.onclick=()=>{dd.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-document.getElementById('daytxt').textContent=dtxt[i];};dd.appendChild(b);});
-function tog(b){const on=b.classList.toggle('on');b.textContent=on?'Activado':'Apagado';}
-const PIL=[['★ Movimiento suave',75],['★ Calma',63],['Comida real',55],['Agua',70],['Sol y aire',48],['Descanso',52],['Ritmo diario',60],['Constancia acompañada',80]];
-document.getElementById('pilares').innerHTML=PIL.map(p=>'<div class=pil><div class=lab><span>'+p[0]+'</span><span>'+p[1]+'%</span></div><div class=bar2><i style="width:'+p[1]+'%"></i></div></div>').join('');
-function reply(me,sofia){const c=document.getElementById('chat');
-c.innerHTML+='<div class="msg me">'+me+'</div>';
-setTimeout(()=>{c.innerHTML+='<div class="msg sofia">'+sofia+'</div>';},500);}
-const vals=[60,80,40,90,70,100,50,80,90,60,100,70,85,72];
-document.getElementById('chart').innerHTML=vals.map(v=>'<div style="flex:1;background:var(--salvia);border-radius:10px 10px 0 0;height:'+v+'%"></div>').join('');
+function showScreen(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById('s-'+id).classList.add('active');
+ document.querySelectorAll('#sideNav button,#bottomNav button').forEach(b=>b.classList.toggle('active',b.dataset.s===id));
+ if(id==='msg')document.getElementById('badge').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('#sideNav button,#bottomNav button').forEach(b=>b.onclick=()=>showScreen(b.dataset.s));
+
+function updateRing(){
+ const tasks=document.querySelectorAll('#s-hoy .check-task');const done=[...tasks].filter(t=>t.classList.contains('done')).length;
+ const pct=Math.round(done/tasks.length*100);
+ document.getElementById('ring').style.background=`conic-gradient(var(--salmon) ${pct}%,#e9dfd0 0)`;
+ document.getElementById('ringTxt').textContent=pct+'%';
+ document.getElementById('taskCount').textContent=done+' de '+tasks.length+' pasos listos';
+}
+function toggleTask(el){el.classList.toggle('done');el.querySelector('i').textContent=el.classList.contains('done')?'✓':'○';updateRing();try{localStorage.setItem('zenivita-master-demo',document.getElementById('ringTxt').textContent)}catch(e){}}
+updateRing();
+
+let water=5;const w=document.getElementById('water');
+function renderWater(){w.innerHTML='';for(let n=1;n<=8;n++){const b=document.createElement('button');b.className='glass'+(n<=water?' full':'');b.textContent='💧';b.setAttribute('aria-label','Vaso '+n);b.onclick=()=>{water=n;renderWater();};w.appendChild(b);}document.getElementById('waterTxt').textContent=water+' de 8 vasos';}
+renderWater();
+
+function checkin(v){
+ const replies={'Con energía':'Sofía: ¡Qué bueno, María! Hoy subimos solo un paso. Fuerza suave a las 17:30.','Normal':'Sofía: Perfecto. Día normal, plan normal. Constancia tranquila.','Cansada':'Sofía: Gracias por decirme. Hoy Plan B de 5 min y ritual de noche temprano.','Con dolor':'Sofía: Paremos y cuidémonos. Si el dolor sigue, empeora o hubo caída, consulta a tu médico hoy.'};
+ document.getElementById('checkinReply').innerHTML='<b>'+replies[v]+'</b>';
+}
+
+const dayNames=['Día 1 · Ordenar','Día 2 · Agua y sol','Día 3 · Plato real','Día 4 · Hoy · Fuerza suave','Día 5 · Caminata con dirección','Día 6 · Descanso y calma','Día 7 · Cierre de semana'];
+const days=document.getElementById('days');
+dayNames.forEach((d,n)=>{const b=document.createElement('button');b.className='tab'+(n===3?' active':'');b.textContent=(n<3?'✓ ':n===3?'● ':'○ ')+d.split('·')[0];b.onclick=()=>{document.querySelectorAll('#days .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('dayTitle').textContent=d;document.getElementById('dayText').textContent=n<3?'Día completado. Sofía ya registró tu constancia.':n===3?'12 minutos con silla, agua con dirección y ritual de noche. Plan B siempre visible.':'Mañana Sofía te lo muestra en tu audio de las 7:00, paso a paso.';};days.appendChild(b);});
+
+const pillars=[['Movimiento suave',75,1],['Constancia acompañada',68,1],['Comida real',54,0],['Agua',63,0],['Sol y aire',48,0],['Descanso',42,0],['Calma',38,0],['Ritmo diario',57,0]];
+document.getElementById('pillarGrid').innerHTML=pillars.map(p=>`<article class="card"><span class="tag">${p[2]?'★ En foco':'En espera'}</span><h3>${p[0]}</h3><div class="bar"><i style="width:${p[1]}%"></i></div><p style="margin-top:10px"><b>${p[1]}%</b> de avance tranquilo</p></article>`).join('');
+
+function sendMsg(me,reply){
+ const chat=document.getElementById('chat');
+ chat.innerHTML+=`<div class="bubble me">${me}</div>`;
+ setTimeout(()=>{chat.innerHTML+=`<div class="bubble"><b>Sofía 🌿</b><br>${reply}</div>`;chat.lastElementChild.scrollIntoView({behavior:'smooth'});},450);
+}
+
+const vals=[40,55,0,70,65,80,50,0,60,75,68,82,55,68];
+document.getElementById('chart').innerHTML=vals.map(v=>`<div title="${v}%" style="flex:1;height:${Math.max(v,6)}%;background:${v?'var(--salmon)':'#e9dfd0'};border-radius:10px 10px 0 0"></div>`).join('');
+
+const lib=[
+['ruta','assets/fuerza-60.jpg','Ruta Rodillas · Semana 1','Guía letra grande + audio'],
+['ruta','assets/cocina-60.jpg','La balanza miente','Guía completa 21 días'],
+['cocina','assets/cocina-60.jpg','Lista de mercado Semana 1','Para imprimir en grande'],
+['cocina','assets/whatsapp-cozinha.jpg','Cocina Master','Platos reales de tu país'],
+['descanso','assets/flores-60.jpg','Ritual de noche en 4 pasos','Audio de Sofía · 6 min'],
+['descanso','assets/celular-cama-cafe.jpg','Dormir con dirección','Guía breve letra grande'],
+['pizarra','assets/sofia-especialista.jpg','La pizarra: agua y sol','Video 55 seg · subtítulos'],
+['pizarra','assets/sofia-especialista.jpg','La pizarra: rodillas sin apuro','Video 58 seg · subtítulos'],
+['ruta','assets/caminata-60.jpg','Equilibrio y confianza','Ruta completa · Club 🔒']];
+function renderLib(f){
+ document.getElementById('libGrid').innerHTML=lib.filter(x=>f==='all'||x[0]===f).map(x=>`<article class="card"><img class="top" src="${x[1]}" alt="${x[2]}"><h3>${x[2]}</h3><p>${x[3]}</p><a class="btn small secondary" href="#" onclick="return false">Abrir en grande</a></article>`).join('');
+}
+renderLib('all');
+document.querySelectorAll('#libTabs .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('#libTabs .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderLib(b.dataset.f);});
 </script></body></html>
