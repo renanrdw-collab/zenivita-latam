@@ -1,16 +1,23 @@
-# Club Zenivita — Mês 01 Intestino Leve · Edição Premium Editorial
+# Club Zenivita Mês 1 — Fotos temáticas (correção 2026-12-29)
 
-Refação completa do entregável após feedback: nada de "foto + Word". Revista A4 de verdade.
+Feedback do Renan: foto precisa dizer o tema do material. Lobby da clínica é bonito, mas vai na **página de venda do Club**, não no Intestino Leve.
 
 ## O que mudou
-- **Referências pesquisadas** (editorial wellness premium estilo Canva/Pinterest/Pexels): serifada de alto contraste, creme quente, verde profundo + dourado, fotos grandes com luz natural, recortes em arco, colagens sobrepostas, eyebrows com tracking, respiro editorial.
-- **Tipografia variada**: display serifada gigante, itálica dourada, drop caps, kickers, numerais itálicos, pull-quotes, assinatura.
-- **Imagens grandes e variadas** em cada seção (43 fotos do acervo Pexels já validado do projeto), capas full-bleed com masthead de revista.
-- **Infográficos e detalhes**: barras de progresso, timeline de 4 semanas, tabelas editoriais, checklists, cards numerados, planner imprimível, fólios de página.
-- **64 páginas** nos 9 módulos (10+11+7+7+6+5+4+7+7), PDFs A4 premium + leitura web + biblioteca.
+- **Hero da biblioteca**: saiu lobby da clínica → mulher leve no café da manhã (mesa com frutas/iogurte).
+- **01 Protocolo**: bowl de café da manhã com frutas e mel.
+- **02 Receitas**: prato colorido + fotos de comida variadas por receita (sem repetir o mesmo prato).
+- **03 Movimento**: corpo em movimento; semana 4 com pose nova, sem repetir a capa.
+- **04 Suplementação**: preparo natural em tigelas + ritual do chá (saiu interior de clínica).
+- **05 Dossier Científico**: pesquisadora lendo caderno de estudos entre plantas (Pexels 8512659).
+- **06 Com a Sofía**: Sofía protagonista; interior de clínica trocado por leveza/flores.
+- **07 Saúde Mental**: mulher meditando/respirando (Pexels 6802939), não só dormindo.
+- **08 Momento Vita**: Bíblia e café, semanas sem repetir a capa.
+- **09 Planner**: escrevendo o mapa + check-in da manhã no celular com café.
+- Nenhuma foto de clínica/lobby resta no Mês 1 (assets removidos do pacote).
+- Capas e PDFs A4 regenerados com as fotos novas.
 
-## Compliance (mantido)
-Sofía como guia de bem-estar (sem credencial inventada), suplementação sem dose/marca, sem linguagem de cura/detox, estatísticas suavizadas, avisos educativos e sinais de alerta.
+## Página de venda do Club
+`pagina-venda-club/index.html` — hero com **lobby da clínica** (lugar certo: vende a clínica/Club) e card do Mês 1 com café da manhã leve. Publicar em `/club/` (assets via `../assets/`).
 
-## Pendente antes de vender
-Tradução ES + revisão nativa, áudios Momento Vita da Sofía, drip Hotmart mês a mês, provar compra→acesso. Nada publicado.
+## Publicação
+Substituir `/club/mes-1/` por este pacote (index, style, assets, capas, modulos, pdfs) com backup; conferir hero e capas ao vivo. Nada publicado nesta etapa.
