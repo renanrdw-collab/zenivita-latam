@@ -1,0 +1,34 @@
+name: Temp Club CTA off
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ajustar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ajustar CTA Club Latam para off=0ua8llu5
+        run: |
+          set -euo pipefail
+          echo "CTAs Club antes:"
+          grep -n "pay.hotmart.com" club/index.html || true
+          sed -i -E "s/off=[A-Za-z0-9]+/off=0ua8llu5/g" club/index.html
+          sed -i -E "s#(https://pay\.hotmart\.com/[A-Za-z0-9]+)([\"'])#\1?off=0ua8llu5\2#g" club/index.html
+          echo "CTAs Club depois:"
+          grep -n "pay.hotmart.com" club/index.html
+          echo -n "Ocorrencias off=0ua8llu5: "
+          grep -o "off=0ua8llu5" club/index.html | wc -l
+          if grep -qE "pay\.hotmart\.com/[A-Za-z0-9]+[\"']" club/index.html; then
+            echo "Ainda ha CTA Hotmart sem off"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/temp-club-cta-off.yml
+          git add club/index.html
+          git commit -m "Club Latam: CTA checkout off=0ua8llu5"
+          git push
