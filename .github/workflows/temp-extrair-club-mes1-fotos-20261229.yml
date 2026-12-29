@@ -1,0 +1,34 @@
+name: temp-extrair-club-mes1-fotos-20261229
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extrair zip e publicar
+        run: |
+          set -euxo pipefail
+          ZIP="zenivita-club-mes1-fotos-tematicas-2026-12-29.zip"
+          test -f "$ZIP"
+          rm -rf /tmp/pkg && mkdir -p /tmp/pkg
+          unzip -q "$ZIP" -d /tmp/pkg
+          find /tmp/pkg -maxdepth 2 | sort
+          test -f /tmp/pkg/index.html
+          test -f /tmp/pkg/pagina-venda-club/index.html
+          rm -rf club/mes-1
+          mkdir -p club/mes-1
+          cp -a /tmp/pkg/. club/mes-1/
+          rm -rf club/mes-1/pagina-venda-club
+          cp /tmp/pkg/pagina-venda-club/index.html club/index.html
+          rm -f "$ZIP" .github/workflows/temp-extrair-club-mes1-fotos-20261229.yml
+          echo "arquivos mes-1: $(find club/mes-1 -type f | wc -l)"
+          ls -la club club/mes-1
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Club Mes1: fotos tematicas em club/mes-1 e pagina de venda em club/index.html"
+          git push
